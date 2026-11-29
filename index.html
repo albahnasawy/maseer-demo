@@ -159,6 +159,10 @@
   .btn.ghost{background:transparent;color:var(--brand)}
   .btn.ghost:hover{background:var(--brand-soft)}
   .btn.small{padding:5px 12px;font-size:13px;min-height:2.25rem}
+  .btn.danger{background:#C0392B;border-color:#C0392B;color:#fff}
+  .btn.danger:hover{background:#9E2B1F;border-color:#9E2B1F}
+  .danger-zone{border:1px solid var(--red);background:var(--red-soft);border-radius:12px;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .danger-zone p{margin:3px 0 0}
   table{width:100%;border-collapse:collapse;font-size:14px}
   th{text-align:right;font-size:12.5px;color:var(--ink2);font-weight:700;padding:9px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
   td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -476,13 +480,13 @@
   <!-- ============ USERS & PERMISSIONS ============ -->
   <section class="panel hidden" id="panel-users">
     <h2 class="sec">المستخدمون والصلاحيات</h2>
-    <p class="muted">كل مستخدم له حساب دخول خاص به وكلمة مرور، ودور واحد يحدد ما يراه وما يستطيع تعديله أو اعتماده. هذه الشاشة لا تظهر إلا للمالك.</p>
+    <p class="muted">كل مستخدم له حساب دخول خاص به وكلمة مرور، ودور واحد يحدد ما يراه وما يستطيع تعديله أو اعتماده. ولكل مستخدم رقم واتساب اختياري: إذا سُجّل، تُرسل إليه إشعارات واتساب بالتنبيهات التي تخصه (انتهاء الإقامات والمستندات، ومواعيد مسير الرواتب). هذه الشاشة لا تظهر إلا للمالك.</p>
     <div class="sec-actions">
       <button class="btn" type="button" id="addUserBtn">+ إضافة مستخدم</button>
     </div>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>المستخدم</th><th>البريد الإلكتروني</th><th>الدور</th><th>الحالة</th><th>آخر دخول</th></tr></thead>
+        <thead><tr><th>المستخدم</th><th>البريد الإلكتروني</th><th>الدور</th><th>واتساب التنبيهات</th><th>الحالة</th><th>آخر دخول</th><th></th></tr></thead>
         <tbody id="usersBody"></tbody>
       </table>
     </div>
@@ -506,6 +510,14 @@
       </table>
     </div>
     <div class="note"><b>الصلاحيات مطبقة فعليًا في هذا النموذج:</b> سجّل الخروج من الأعلى وادخل بحساب المحاسب مثلًا، وستختفي تبويبات التنبيهات والمستخدمين وزر اعتماد المسير، وادخل بحساب مشرف الفرع لترى أنه لا يرى إلا عمال فرعه وعمولاته.</div>
+    <h2 class="sec">إدارة البيانات</h2>
+    <div class="danger-zone">
+      <div style="flex:1;min-width:220px">
+        <b>تصفير البيانات التجريبية</b>
+        <p class="muted">يحذف كل ما أُضيف أو عُدّل خلال التجربة — عمال ومستخدمون وعمولات وتعديلات رواتب وأرقام واتساب — ويعيد التطبيق إلى بياناته الأصلية كما كانت عند أول تشغيل.</p>
+      </div>
+      <button class="btn danger" type="button" id="resetDataBtn">تصفير البيانات</button>
+    </div>
   </section>
 
   <!-- ============ EOS ============ -->
@@ -535,7 +547,7 @@
   </section>
 
   <div class="note" style="max-width:1180px">
-    <b>هذا نموذج تجريبي (Prototype)</b> ببيانات وهمية بالكامل لغرض تجربة التصميم وتدفق الشاشات. جرّب: سجّل الخروج وادخل بحساب مختلف لتلاحظ اختلاف الصلاحيات، أضف عاملًا جديدًا، افتح ملف أي عامل من زر «الملف» أو «تعديل الراتب»: بحساب المالك أو المحاسب ستجد حقول تعديل الراتب الأساسي والبدلات وزر «حفظ تعديل الراتب» ثابتًا أسفل شاشة الملف، وأي حفظ ينعكس فورًا على المسير ويُسجَّل في سجل رواتب العامل، أما بحساب مديرة الموارد البشرية أو مشرف الفرع فالملف للاطّلاع فقط دون أي حقول تعديل، أضف عمولة بحساب المحاسب ثم اعتمدها بحساب المالك وشاهدها تُضاف إلى صافي الراتب، وولّد ملف الرواتب. لا تُدخل بيانات حقيقية.
+    <b>هذا نموذج تجريبي (Prototype)</b> ببيانات وهمية بالكامل لغرض تجربة التصميم وتدفق الشاشات. جرّب: سجّل الخروج وادخل بحساب مختلف لتلاحظ اختلاف الصلاحيات، أضف عاملًا جديدًا، افتح ملف أي عامل من زر «الملف» أو «تعديل الراتب»: بحساب المالك أو المحاسب ستجد حقول تعديل الراتب الأساسي والبدلات وزر «حفظ تعديل الراتب» ثابتًا أسفل شاشة الملف، وأي حفظ ينعكس فورًا على المسير ويُسجَّل في سجل رواتب العامل، أما بحساب مديرة الموارد البشرية أو مشرف الفرع فالملف للاطّلاع فقط دون أي حقول تعديل، أضف عمولة بحساب المحاسب ثم اعتمدها بحساب المالك وشاهدها تُضاف إلى صافي الراتب، وولّد ملف الرواتب، وبحساب المالك افتح «المستخدمون والصلاحيات» لتسجيل رقم واتساب تنبيهات لأي مستخدم أو لتصفير البيانات وإعادة النموذج إلى حالته الأصلية. لا تُدخل بيانات حقيقية.
   </div>
 </div>
 
@@ -598,12 +610,47 @@
       <div class="field"><label for="uRole">الدور / الصلاحيات</label>
         <select id="uRole"><option value="owner">المالك — صلاحيات كاملة</option><option value="manager">مدير الموارد البشرية</option><option value="accountant" selected>المحاسب</option><option value="supervisor">مشرف فرع</option></select></div>
       <div class="field"><label for="uJob">المسمى الوظيفي</label><input id="uJob" placeholder="مثال: محاسب رواتب"></div>
+      <div class="field"><label for="uWa">رقم واتساب التنبيهات (اختياري)</label><input id="uWa" type="tel" dir="ltr" style="text-align:left" placeholder="+966 5x xxx xxxx" autocomplete="tel"></div>
     </div>
+    <p class="muted" style="margin-top:10px">إذا أُدخل رقم واتساب، تُرسل إلى هذا الرقم إشعارات التنبيهات الخاصة بالمستخدم (انتهاء المستندات ومواعيد الرواتب).</p>
     <div class="dlg-actions">
       <button class="btn" type="submit">إنشاء الحساب</button>
       <button class="btn ghost" type="button" id="userCancel">إلغاء</button>
     </div>
   </form>
+</dialog>
+
+<!-- WhatsApp notifications number dialog -->
+<dialog id="waDlg" aria-labelledby="waDlgTitle">
+  <form method="dialog" class="dlg-in" id="waForm">
+    <h3 id="waDlgTitle">رقم واتساب التنبيهات</h3>
+    <p class="muted">المستخدم: <b id="waUserName">—</b>. سيُرسل إلى هذا الرقم إشعار واتساب عند صدور تنبيهات تخص هذا المستخدم (انتهاء الإقامات والمستندات، ومواعيد مسير الرواتب). اترك الحقل فارغًا لإيقاف إشعارات الواتساب عنه.</p>
+    <div class="form-grid" style="grid-template-columns:1fr">
+      <div class="field"><label for="waInput">رقم الواتساب (بصيغة دولية)</label><input id="waInput" type="tel" dir="ltr" style="text-align:left" placeholder="+966 5x xxx xxxx" autocomplete="tel"></div>
+    </div>
+    <div class="dlg-actions">
+      <button class="btn" type="submit">حفظ الرقم</button>
+      <button class="btn ghost" type="button" id="waCancel">إلغاء</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Reset data confirmation dialog (owner only) -->
+<dialog id="resetDlg" aria-labelledby="resetDlgTitle">
+  <div class="dlg-in">
+    <h3 id="resetDlgTitle" style="color:var(--red)">تحذير: تصفير كل البيانات</h3>
+    <p style="margin:6px 0 0">أنت على وشك <b>حذف كل الإضافات والتعديلات</b> التي تمت خلال هذه الجلسة التجريبية، وإعادة التطبيق إلى بياناته الأصلية:</p>
+    <ul style="margin:8px 0;padding-inline-start:22px;font-size:14px;line-height:1.9">
+      <li>سيُحذف أي عامل أو مستخدم أو عمولة أُضيفت أثناء التجربة.</li>
+      <li>ستعود تعديلات الرواتب وسجلاتها إلى حالتها الأصلية.</li>
+      <li>ستعود أرقام واتساب التنبيهات إلى المسجلة افتراضيًا.</li>
+    </ul>
+    <p class="muted">هذا الإجراء <b>لا يمكن التراجع عنه</b>. هل أنت متأكد أنك تريد المتابعة؟</p>
+    <div class="dlg-actions">
+      <button class="btn danger" type="button" id="resetConfirm">نعم، صفّر البيانات</button>
+      <button class="btn ghost" type="button" id="resetCancel">إلغاء</button>
+    </div>
+  </div>
 </dialog>
 
 <!-- Worker profile sheet -->
@@ -1158,10 +1205,10 @@
 
   /* ---------- Users, login & permissions ---------- */
   var USERS=[
-    {name:"أحمد المالكي", email:"ahmed@maseer-demo.sa", pass:"1234", role:"owner", roleLabel:"المالك / المدير العام", last:"اليوم 08:12"},
-    {name:"سارة العتيبي", email:"sara@maseer-demo.sa", pass:"1234", role:"manager", roleLabel:"مديرة الموارد البشرية", last:"اليوم 09:40"},
-    {name:"خالد الشريف", email:"khaled@maseer-demo.sa", pass:"1234", role:"accountant", roleLabel:"المحاسب", last:"أمس 16:05"},
-    {name:"محمد عبد الرحمن علي", email:"mohamed@maseer-demo.sa", pass:"1234", role:"supervisor", roleLabel:"مشرف فرع — حي النرجس", last:"أمس 07:30"}
+    {name:"أحمد المالكي", email:"ahmed@maseer-demo.sa", pass:"1234", role:"owner", roleLabel:"المالك / المدير العام", last:"اليوم 08:12", wa:"+966 55 123 4567"},
+    {name:"سارة العتيبي", email:"sara@maseer-demo.sa", pass:"1234", role:"manager", roleLabel:"مديرة الموارد البشرية", last:"اليوم 09:40", wa:"+966 55 234 5678"},
+    {name:"خالد الشريف", email:"khaled@maseer-demo.sa", pass:"1234", role:"accountant", roleLabel:"المحاسب", last:"أمس 16:05", wa:"+966 55 345 6789"},
+    {name:"محمد عبد الرحمن علي", email:"mohamed@maseer-demo.sa", pass:"1234", role:"supervisor", roleLabel:"مشرف فرع — حي النرجس", last:"أمس 07:30", wa:""}
   ];
   var ROLE_LABELS={owner:"المالك", manager:"مدير الموارد البشرية", accountant:"المحاسب", supervisor:"مشرف فرع"};
   var TAB_PERMS={
@@ -1181,7 +1228,8 @@
     approvePayroll:["owner"],
     addCommission:["owner","accountant"],
     approveCommission:["owner"],
-    manageUsers:["owner"]
+    manageUsers:["owner"],
+    resetData:["owner"]
   };
   var currentUser=null;
   function can(act){ return !!currentUser && ACT_PERMS[act].indexOf(currentUser.role)>-1; }
@@ -1237,12 +1285,19 @@
   function renderUsers(){
     document.getElementById("usersBody").innerHTML=USERS.map(function(u){
       var me=currentUser && u.email===currentUser.email;
+      var waCell=u.wa
+        ? '<span class="num" dir="ltr">'+u.wa+'</span><div class="wsub">تصله إشعارات التنبيهات على واتساب</div>'
+        : '<span class="pill warn">غير مسجل</span>';
       return '<tr><td class="head-cell"><div><div class="wname">'+u.name+(me?' <span class="pill ok">هذا حسابك</span>':'')+'</div><div class="wsub">'+u.roleLabel+'</div></div></td>'+
       '<td data-l="البريد الإلكتروني"><span class="num" dir="ltr">'+u.email+'</span></td>'+
       '<td data-l="الدور"><span class="pill gray">'+ROLE_LABELS[u.role]+'</span></td>'+
+      '<td data-l="واتساب التنبيهات">'+waCell+'</td>'+
       '<td data-l="الحالة"><span class="pill ok">نشط</span></td>'+
-      '<td data-l="آخر دخول">'+u.last+'</td></tr>';
+      '<td data-l="آخر دخول">'+u.last+'</td>'+
+      '<td class="head-cell"><button class="btn ghost small" type="button" data-wa="'+USERS.indexOf(u)+'">'+(u.wa?"تعديل رقم الواتساب":"إضافة رقم واتساب")+'</button></td></tr>';
     }).join("");
+    var wbtns=document.querySelectorAll("[data-wa]");
+    for(var wi=0;wi<wbtns.length;wi++){ wbtns[wi].addEventListener("click",function(){ openWaDlg(parseInt(this.getAttribute("data-wa"),10)); }); }
   }
   var userDlg=document.getElementById("userDlg");
   document.getElementById("addUserBtn").addEventListener("click",function(){ if(userDlg.showModal) userDlg.showModal(); });
@@ -1252,15 +1307,38 @@
     var nm=document.getElementById("uName").value.trim();
     if(!nm) return;
     var role=document.getElementById("uRole").value;
+    var wa=document.getElementById("uWa").value.trim();
     USERS.push({
       name:nm,
       email:document.getElementById("uEmail").value.trim()||"user@maseer-demo.sa",
       pass:"1234", role:role,
       roleLabel:document.getElementById("uJob").value.trim()||ROLE_LABELS[role],
-      last:"لم يدخل بعد"
+      last:"لم يدخل بعد",
+      wa:wa
     });
     userDlg.close(); this.reset(); renderUsers();
-    showToast("تم إنشاء حساب «"+nm+"» بدور "+ROLE_LABELS[role]+" — كلمة المرور التجريبية 1234");
+    showToast("تم إنشاء حساب «"+nm+"» بدور "+ROLE_LABELS[role]+" — كلمة المرور التجريبية 1234"+(wa?"، وستصله إشعارات التنبيهات على واتساب":""));
+  });
+
+  /* ---------- WhatsApp notification number per user ---------- */
+  var waDlg=document.getElementById("waDlg");
+  var waIdx=-1;
+  function openWaDlg(idx){
+    var u=USERS[idx]; if(!u) return;
+    waIdx=idx;
+    document.getElementById("waUserName").textContent=u.name;
+    document.getElementById("waInput").value=u.wa||"";
+    if(waDlg.showModal) waDlg.showModal();
+  }
+  document.getElementById("waCancel").addEventListener("click",function(){ waDlg.close(); });
+  document.getElementById("waForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var u=USERS[waIdx]; if(!u) return;
+    u.wa=document.getElementById("waInput").value.trim();
+    waDlg.close(); renderUsers();
+    showToast(u.wa
+      ? "تم حفظ رقم واتساب «"+u.name+"» — ستصله عليه إشعارات التنبيهات"
+      : "تم مسح رقم واتساب «"+u.name+"» — لن تصله إشعارات واتساب بعد الآن");
   });
 
   function applySession(){
@@ -1277,6 +1355,7 @@
     document.getElementById("genWpsBtn").style.display=can("genWps")?"":"none";
     document.getElementById("addCommBtn").style.display=can("addCommission")?"":"none";
     document.getElementById("addUserBtn").style.display=can("manageUsers")?"":"none";
+    document.getElementById("resetDataBtn").style.display=can("resetData")?"":"none";
     renderWorkers(); renderPayroll(); renderCommissions(); renderUsers();
     updateKpiCards();
     var home={owner:"dash", manager:"workers", accountant:"payroll", supervisor:"commissions"}[currentUser.role];
@@ -1340,6 +1419,32 @@
     clearTimeout(toastTimer);
     toastTimer=setTimeout(function(){ t.classList.remove("show"); },3600);
   }
+
+  /* ---------- Reset all demo data (owner only, with warning confirmation) ---------- */
+  var INITIAL_DATA=JSON.parse(JSON.stringify({workers:workers, commissions:commissions, overtime:overtime, deduct:deduct, users:USERS}));
+  var resetDlg=document.getElementById("resetDlg");
+  document.getElementById("resetDataBtn").addEventListener("click",function(){
+    if(!can("resetData")){ showToast("تصفير البيانات صلاحية المالك فقط"); return; }
+    if(resetDlg.showModal) resetDlg.showModal();
+  });
+  document.getElementById("resetCancel").addEventListener("click",function(){ resetDlg.close(); });
+  document.getElementById("resetConfirm").addEventListener("click",function(){
+    workers=JSON.parse(JSON.stringify(INITIAL_DATA.workers));
+    commissions=JSON.parse(JSON.stringify(INITIAL_DATA.commissions));
+    overtime=JSON.parse(JSON.stringify(INITIAL_DATA.overtime));
+    deduct=JSON.parse(JSON.stringify(INITIAL_DATA.deduct));
+    USERS=JSON.parse(JSON.stringify(INITIAL_DATA.users));
+    if(currentUser){ USERS.forEach(function(x){ if(x.email===currentUser.email) currentUser=x; }); }
+    resetDlg.close();
+    closeProfile();
+    alertsFilter="all";
+    document.getElementById("wSearch").value="";
+    document.getElementById("wSite").value="";
+    document.getElementById("wStatus").value="";
+    document.getElementById("paySite").value="";
+    renderWorkers(); renderAlerts(); renderPayroll(); renderCommissions(); renderUsers();
+    showToast("تم تصفير البيانات — عاد التطبيق إلى بياناته التجريبية الأصلية");
+  });
 
   renderWorkers(); renderAlerts(); renderPayroll();
 })();
