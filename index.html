@@ -218,8 +218,24 @@
   .bar.amber i{background:var(--amber)} .bar.red i{background:var(--red)}
 
   .note{border:1px dashed var(--amber);background:var(--amber-soft);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:18px}
-  .toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%) translateY(80px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:var(--shadow);transition:transform .3s;z-index:60;max-width:92vw;text-align:center}
-  .toast.show{transform:translateX(50%) translateY(0)}
+  /* ===== Floating notification (toast) — branded card ===== */
+  .toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(50%) translateY(26px);opacity:0;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 48px -14px rgba(11,43,58,.38),0 3px 10px rgba(11,43,58,.14);z-index:95;width:min(440px,92vw);overflow:hidden;transition:transform .42s cubic-bezier(.21,1.02,.55,1.01),opacity .3s ease}
+  .toast.show{transform:translateX(50%) translateY(0);opacity:1}
+  .toast::before{content:"";position:absolute;top:0;right:0;left:0;height:4px;background:linear-gradient(to left,var(--brand) 0 55%,var(--navy) 55% 84%,var(--gold) 84% 100%)}
+  .toast-in{display:flex;gap:12px;align-items:flex-start;padding:17px 16px 13px}
+  .toast-ic{width:42px;height:42px;flex:none;border-radius:12px;background:linear-gradient(135deg,#0E7C5B 0%,#0a6a4e 55%,#0B2B3A 100%);color:#fff;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(201,162,39,.45),0 6px 14px -6px rgba(14,124,91,.55)}
+  .toast-ic svg{width:21px;height:21px;display:block}
+  .toast-body{min-width:0;flex:1;padding-top:1px}
+  .toast-title{font-weight:700;font-size:14.5px;line-height:1.5}
+  .toast-msg{font-size:13px;color:var(--ink2);line-height:1.6;margin-top:2px}
+  .toast-bar{height:3px;background:var(--surface2)}
+  .toast-bar i{display:block;height:100%;background:linear-gradient(to left,var(--gold),var(--brand));transform-origin:right;transform:scaleX(1)}
+  .toast.show .toast-bar i{animation:toastbar 3.6s linear forwards}
+  @keyframes toastbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+  @media (prefers-reduced-motion: reduce){
+    .toast{transition:opacity .2s ease}
+    .toast.show .toast-bar i{animation:none}
+  }
   .hidden{display:none!important}
   .role-note{font-size:13px;color:var(--ink2);background:var(--brand-soft);border-radius:10px;padding:9px 13px;margin-bottom:16px}
 
@@ -326,7 +342,7 @@
       <img class="lockup-h logo-dark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MzAgMjUwIiB3aWR0aD0iODMwIiBoZWlnaHQ9IjI1MCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTI4IDE3KSBzY2FsZSguNjg1KSI+PGc+PHBhdGggZmlsbD0iIzBFN0M1QiIgZD0iTTEyMCAyNDJDMTAwIDIwMiA5NCAxNjUgMTAxIDEyNkMxMTQgNTEgMTgwIDAgMjYwIDBDMjkyIDAgMzIyIDggMzQ2IDIzTDMxMiA4NEMyOTQgNzMgMjc1IDY3IDI1NSA2N0MyMDAgNjcgMTY1IDEwMiAxNjUgMTUxQzE2NSAxOTEgMTgzIDIyMiAyMTEgMjQyWiBNMzE1IDg1TDM5NyA0OUM0MjMgOTMgNDM0IDE0MSA0MTcgMTkzQzM5MyAyNzAgMzMwIDMxOCAyNTMgMzIwSDE3NUwxMjYgMjU0SDI1MkMzMDYgMjU0IDM1NSAyMTUgMzU1IDE1N0MzNTUgMTMwIDM0NSAxMDYgMzE1IDg1WiIvPjxwYXRoIGZpbGw9IiNGQUY4RjAiIGQ9Ik0wIDMyMFYzMDNDMCAyNzggMjEgMjU0IDUxIDI1NEgxMzVMMjI0IDMyMFoiLz48cGF0aCBmaWxsPSIjQzlBMjI3IiBkPSJNMzU1IDI3TDM5OCA1NEwzNTggMTAzTDMxNCA4NVoiLz48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0IDE0KSBzY2FsZSgxLjA4KSI+PGcgZmlsbD0iI0ZBRjhGMCI+PGcgdHJhbnNmb3JtPSJzY2FsZSgwLjkyNzE1MikiPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTEwLjMzIDEzNC41MCBDMC4wOSAxMzIuMjcgLTAuMDAgMTMyLjE3IC0wLjAwIDEyMi45MCBDMC4wMCAxMTguNDggMC40NCAxMTQuMDQgMC45OCAxMTMuMDMgQzEuOTMgMTExLjI1IDIuMDggMTExLjI1IDUuNjEgMTEzLjA2IEMxMy40NiAxMTcuMDYgMjIuNzYgMTE2Ljc2IDI4LjAxIDExMi4zNCBDMzQuNjkgMTA2LjcyIDM0LjQ1IDEwOC43OSAzNS4wMCA1Mi4wMCBMMzUuNTAgMC41MCA0Ny4yNSAwLjIyIEw1OS4wMCAtMC4wNiA1OS4wMCAzNS45NyBMNTkuMDAgNzIuMDAgODQuNTAgNzIuMDAgTDExMC4wMCA3Mi4wMCAxMTAuMDAgMzYuMDAgTDExMC4wMCAwLjAwIDEyMi4wMCAwLjAwIEwxMzQuMDAgMC4wMCAxMzQuMDAgMzYuMDAgTDEzNC4wMCA3Mi4wMCAxNTkuMDAgNzIuMDAgTDE4NC4wMCA3Mi4wMCAxODQuMTIgNDQuMjUgQzE4NC4xOCAyOC45OSAxODQuMTggMTYuMTYgMTg0LjEyIDE1Ljc1IEMxODQuMDUgMTUuMzQgMTg5LjQwIDE1LjAwIDE5Ni4wMCAxNS4wMCBMMjA4LjAwIDE1LjAwIDIwOC4wMCA0My42MSBMMjA4LjAwIDcyLjIxIDIxOS43NSA3MS44NSBDMjI5Ljg0IDcxLjU1IDIzMi4wMSA3MS4xOCAyMzUuMTQgNjkuMjMgQzI0MS44MSA2NS4wOSAyNDIuNDYgNjIuMzkgMjQyLjgwIDM3LjI1IEwyNDMuMTEgMTUuMDAgMjU1LjA1IDE1LjAwIEwyNjcuMDAgMTUuMDAgMjY3LjAwIDM3LjU0IEMyNjcuMDAgNTkuMzQgMjY3LjA3IDYwLjE4IDI2OS4yNSA2My4xNCBDMjczLjU0IDY4Ljk3IDI3OS4wNiA3MS4yNiAyOTAuMTEgNzEuNzkgTDMwMC4wMCA3Mi4yNyAzMDAuMDAgMzYuMTMgTDMwMC4wMCAwLjAwIDMxMS40OSAwLjAwIEwzMjIuOTcgMC4wMCAzMjMuMjQgMzUuNzUgTDMyMy41MCA3MS41MCAzNDUuMzYgNzEuMzEgQzM1Ny4zOCA3MS4yMCAzNjcuNDEgNzAuOTIgMzY3LjY1IDcwLjY4IEMzNjcuODkgNzAuNDUgMzY3LjIwIDY4LjczIDM2Ni4xMSA2Ni44OCBDMzYzLjQxIDYyLjI0IDM2MS4wMCA1Mi4zMCAzNjEuMDEgNDUuODYgQzM2MS4wNCAzMy44OCAzNjUuNzIgMjMuMTQgMzc0Ljk0IDEzLjk1IEMzODIuNTQgNi4zNyAzODkuODUgMi41MyA0MDAuMDUgMC43OCBDNDIzLjkxIC0zLjMxIDQ0Ny45NiAxNC4yNiA0NTIuMTggMzguODUgQzQ1Ni4wNSA2MS40MyA0NDAuNjggODQuNzcgNDE4LjI0IDkwLjM3IEM0MTQuNzIgOTEuMjUgMzk2LjE4IDkxLjQyIDM0Ni4wMCA5MS4wMyBMMjc4LjUwIDkwLjUwIDI3My4xNyA4Ny43NSBDMjcwLjI0IDg2LjI0IDI2NS45MyA4My40NCAyNjMuNTkgODEuNTIgTDI1OS4zNSA3OC4wNCAyNTUuOTQgODEuNTYgQzI1NC4wNyA4My40OSAyNTAuMDUgODYuMzAgMjQ3LjAyIDg3Ljc5IEwyNDEuNTAgOTAuNTAgMTUwLjI1IDkwLjc4IEw1OS4wMCA5MS4wNSA1OS4wMCA5NS45OCBDNTkuMDAgMTExLjQyIDUxLjE0IDEyNi4zNSA0MC4wNSAxMzEuOTYgQzMyLjE2IDEzNS45NSAyMS4yOCAxMzYuODggMTAuMzMgMTM0LjUwIFogTTQxOC43MCA2OS40NCBDNDM0LjIxIDYxLjg3IDQzOC4wNiA0MS44NCA0MjYuNjEgMjguMzAgQzQyNS4xMyAyNi41NCA0MjEuNDMgMjMuODkgNDE4LjQwIDIyLjQxIEM0MDAuOTUgMTMuODcgMzgwLjY1IDI2LjU1IDM4MC42MSA0Ni4wMCBDMzgwLjYwIDU1LjE1IDM4Ni4wOSA2NC44NiAzOTMuNTAgNjguNzYgQzQwMi41OSA3My41NCA0MDkuOTAgNzMuNzQgNDE4LjcwIDY5LjQ0IFogTTk0LjY2IDEyOC45NSBDOTEuMTcgMTI2LjIwIDg5LjU5IDEyMC4yMyA5MC45OSAxMTUuMDUgQzkyLjQ0IDEwOS42NSA5Ni4wNiAxMDcuMDAgMTAyLjAwIDEwNy4wMCBDMTA3Ljk0IDEwNy4wMCAxMTEuNTYgMTA5LjY1IDExMy4wMSAxMTUuMDUgQzExNC40MSAxMjAuMjMgMTEyLjgzIDEyNi4yMCAxMDkuMzQgMTI4Ljk1IEMxMDUuNzcgMTMxLjc1IDk4LjIzIDEzMS43NSA5NC42NiAxMjguOTUgWiBNMTI3LjMwIDEyOS44MCBDMTIzLjkyIDEyOC4xNyAxMjEuNjggMTIyLjUxIDEyMi4yOSAxMTcuMTQgQzEyMy4wMiAxMTAuNjggMTI3LjIwIDEwNi45OSAxMzMuNzcgMTA3LjAyIEMxNDEuMTMgMTA3LjA2IDE0NS4wMCAxMTEuMTkgMTQ1LjAwIDExOS4wMCBDMTQ1LjAwIDEyNi43NSAxNDEuMDkgMTMwLjk4IDEzNC4wMCAxMzAuOTEgQzEzMS41MyAxMzAuODkgMTI4LjUxIDEzMC4zOSAxMjcuMzAgMTI5LjgwIFoiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDAgMjAyKSBzY2FsZSgwLjA4MDg3NTQgLTAuMDgwODc1NCkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMCkiIGQ9Ik04NyAwVjcwMEgyNDBMNDk0IDI4N0wzODYgMjg4TDY0MyA3MDBINzkxVjBINjI1VjIxMlE2MjUgMzA0IDYyOS41IDM3Ny41UTYzNCA0NTEgNjQ1IDUyMkw2NjQgNDcwTDQ3MSAxNzFINDAzTDIxNCA0NjhMMjMzIDUyMlEyNDUgNDU1IDI0OS41IDM4My41UTI1NCAzMTIgMjU0IDIxMlYwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg3OCAwKSIgZD0iTTAgMCAyNzcgNzAwSDQyMkw2OTcgMEg1MjVMMzkyIDM1NVEzODUgMzc2IDM3Ni41IDQwMC4wUTM2OCA0MjQgMzYwLjAgNDUwLjBRMzUyIDQ3NiAzNDUuMCA1MDAuMFEzMzggNTI0IDMzMyA1NDVMMzYyIDU0NlEzNTYgNTIxIDM0OS4wIDQ5Ny4wUTM0MiA0NzMgMzM0LjAgNDQ5LjBRMzI2IDQyNSAzMTcuNSA0MDEuNVEzMDkgMzc4IDMwMCAzNTNMMTY4IDBaTTEzMiAxMzQgMTg2IDI2NEg1MDZMNTYwIDEzNFoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTc1IDApIiBkPSJNMzIwIC0xMFEyMTYgLTEwIDE0NC41IDI2LjVRNzMgNjMgMjIgMTMwTDEyNiAyNDdRMTc1IDE4MCAyMjUuMCAxNTcuMFEyNzUgMTM0IDMyOCAxMzRRMzU1IDEzNCAzNzYuNSAxNDEuMFEzOTggMTQ4IDQxMC41IDE2MS41UTQyMyAxNzUgNDIzIDE5NFE0MjMgMjA5IDQxNS41IDIyMS4wUTQwOCAyMzMgMzk1LjAgMjQyLjBRMzgyIDI1MSAzNjUuMCAyNTguNVEzNDggMjY2IDMyNy41IDI3MS4wUTMwNyAyNzYgMjg2IDI4MFEyMjggMjkyIDE4NS41IDMxMS41UTE0MyAzMzEgMTE0LjUgMzU4LjVRODYgMzg2IDcyLjAgNDIxLjVRNTggNDU3IDU4IDUwMlE1OCA1NjYgOTQuNSA2MTQuMFExMzEgNjYyIDE5MS4wIDY4OS4wUTI1MSA3MTYgMzIxIDcxNlE0MjMgNzE2IDQ4NS41IDY4My41UTU0OCA2NTEgNTg1IDU5NEw0NzkgNDkxUTQ0OCA1MzEgNDA4LjUgNTUxLjBRMzY5IDU3MSAzMjYgNTcxUTI5NyA1NzEgMjc1LjAgNTY0LjBRMjUzIDU1NyAyNDEuNSA1NDMuNVEyMzAgNTMwIDIzMCA1MTFRMjMwIDQ5NSAyMzkuNSA0ODIuNVEyNDkgNDcwIDI2Ni4wIDQ2MS4wUTI4MyA0NTIgMzA1LjAgNDQ1LjVRMzI3IDQzOSAzNTEgNDM1UTQwNiA0MjQgNDUwLjUgNDA2LjBRNDk1IDM4OCA1MjcuMCAzNjEuNVE1NTkgMzM1IDU3Ni41IDI5OS41UTU5NCAyNjQgNTk0IDIxOFE1OTQgMTQ2IDU1OS4wIDk1LjBRNTI0IDQ0IDQ2Mi4wIDE3LjBRNDAwIC0xMCAzMjAgLTEwWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyMTAgMCkiIGQ9Ik04NyAwVjcwMEg1NzVWNTU0SDI1NFYxNDZINTg2VjBaTTE2OCAyODZWNDI2SDUzMVYyODZaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjg1NSAwKSIgZD0iTTg3IDBWNzAwSDU3NVY1NTRIMjU0VjE0Nkg1ODZWMFpNMTY4IDI4NlY0MjZINTMxVjI4NloiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTAwIDApIiBkPSJNODcgMFY3MDBINDA0UTQ3MiA3MDAgNTI2LjAgNjcxLjBRNTgwIDY0MiA2MTEuNSA1OTEuNVE2NDMgNTQxIDY0MyA0NzZRNjQzIDQxMCA2MTEuNSAzNTguMFE1ODAgMzA2IDUyNi4wIDI3NS41UTQ3MiAyNDUgNDA0IDI0NUgyNTBWMFpNNDc2IDAgMjk4IDMxNyA0NzMgMzQyIDY3MSAtMVpNMjUwIDM3OEgzODlRNDE1IDM3OCA0MzQuNSAzODkuNVE0NTQgNDAxIDQ2NC41IDQyMS4wUTQ3NSA0NDEgNDc1IDQ2N1E0NzUgNDk0IDQ2Mi41IDUxNC4wUTQ1MCA1MzQgNDI3LjUgNTQ1LjVRNDA1IDU1NyAzNzQgNTU3SDI1MFoiLz48L2c+PC9nPjwvZz48L3N2Zz4=" alt="" aria-hidden="true" width="830" height="250">
       <div class="brand-meta">
         <span class="brand-tagline">رواتب صح، في موعدها</span>
-        <p>أسواق النخبة للمواد الغذائية — سلسلة سوبر ماركت، الرياض <span class="num">(بيانات تجريبية)</span></p>
+        <p id="facilityLine">أسواق النخبة للمواد الغذائية — تجارة تجزئة — سوبر ماركت، الرياض (بيانات تجريبية)</p>
       </div>
     </div>
     <span class="demo-tag">نموذج تجريبي للتجربة</span>
@@ -349,6 +365,7 @@
     <button type="button" role="tab" aria-selected="false" data-tab="payroll">الرواتب و WPS</button>
     <button type="button" role="tab" aria-selected="false" data-tab="commissions">العمولات والمكافآت</button>
     <button type="button" role="tab" aria-selected="false" data-tab="eos">حاسبة نهاية الخدمة</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="facility">بيانات المنشأة</button>
     <button type="button" role="tab" aria-selected="false" data-tab="users">المستخدمون والصلاحيات</button>
   </nav>
 
@@ -376,18 +393,7 @@
         <div id="dashAlerts"></div>
         <button class="btn ghost small" type="button" data-goto="alerts">عرض كل التنبيهات ←</button>
       </div>
-      <div id="dashSide">
-        <h2 class="sec">توزيع الرواتب حسب الفرع</h2>
-        <div class="bar-row"><span>فرع حي النرجس</span><div class="bar"><i style="width:100%"></i></div><span class="num">36,430 ر.س</span></div>
-        <div class="bar-row"><span>فرع حي الملز</span><div class="bar"><i style="width:48%"></i></div><span class="num">17,350 ر.س</span></div>
-        <div class="bar-row"><span>الفرع الرئيسي</span><div class="bar amber"><i style="width:44%"></i></div><span class="num">16,100 ر.س</span></div>
-        <h2 class="sec">حالة الامتثال</h2>
-        <div class="bar-row"><span>رواتب أكتوبر رُفعت في موعدها</span><div class="bar"><i style="width:100%"></i></div><span class="num">100%</span></div>
-        <div class="bar-row"><span>إقامات سارية</span><div class="bar amber"><i style="width:92%"></i></div><span class="num">92%</span></div>
-        <div class="bar-row"><span>عقود موثقة على قوى</span><div class="bar"><i style="width:100%"></i></div><span class="num">100%</span></div>
-        <div class="bar-row"><span>شهادات صحية سارية (غذاء)</span><div class="bar amber"><i style="width:92%"></i></div><span class="num">92%</span></div>
-        <p class="muted">نسبة السعودة الحالية: <b class="num">18%</b> — نطاقات التجزئة الغذائية تتطلب الالتزام بنسبة التوطين المعتمدة لنشاط السوبر ماركت.</p>
-      </div>
+      <div id="dashSide"></div>
     </div>
   </section>
 
@@ -487,6 +493,59 @@
     <div class="note"><b>دورة الاعتماد:</b> المحاسب يُعدّ العمولة من تقارير مبيعات الفروع ونظام نقاط البيع والتوصيل ← المالك يراجع ويعتمد ← العمولة المعتمدة تُرحّل تلقائيًا إلى صافي راتب العامل في مسير الشهر نفسه وتدخل في ملف WPS.</div>
   </section>
 
+  <!-- ============ FACILITY / SITES / VEHICLES ============ -->
+  <section class="panel hidden" id="panel-facility">
+    <h2 class="sec">بيانات المنشأة</h2>
+    <p class="muted">بيانات المنشأة الأساسية — الاسم والنشاط يظهران في رأس التطبيق، وتُستخدم بقية البيانات في التقارير وملفات الرواتب. عدّل ما يلزم ثم اضغط «حفظ بيانات المنشأة».</p>
+    <div class="form-grid" style="margin-top:12px">
+      <div class="field"><label for="facName">اسم المنشأة *</label><input id="facName" placeholder="مثال: أسواق النخبة للمواد الغذائية"></div>
+      <div class="field"><label for="facActivity">نشاط المنشأة</label>
+        <select id="facActivity"><option>تجارة تجزئة — سوبر ماركت</option><option>مطاعم ومقاهي</option><option>مقاولات وإنشاءات</option><option>خدمات لوجستية ونقل</option><option>تصنيع غذائي</option><option>خدمات عامة</option><option>نشاط آخر</option></select></div>
+      <div class="field"><label for="facCr">رقم السجل التجاري</label><input id="facCr" inputmode="numeric" dir="ltr" style="text-align:left" placeholder="1010xxxxxx"></div>
+      <div class="field"><label for="facCity">المدينة</label><input id="facCity" placeholder="مثال: الرياض"></div>
+      <div class="field"><label for="facAddress">العنوان</label><input id="facAddress" placeholder="الحي والشارع"></div>
+      <div class="field"><label for="facPhone">هاتف المنشأة</label><input id="facPhone" type="tel" dir="ltr" style="text-align:left" placeholder="+966 1x xxx xxxx"></div>
+      <div class="field"><label for="facEmail">البريد الرسمي</label><input id="facEmail" type="email" dir="ltr" style="text-align:left" placeholder="info@company.sa"></div>
+    </div>
+    <div class="dlg-actions">
+      <button class="btn" type="button" id="facSaveBtn">حفظ بيانات المنشأة</button>
+    </div>
+
+    <div class="pay-total">
+      <div class="box"><div class="t">عدد الفروع</div><div class="v num" id="facBranches">—</div></div>
+      <div class="box"><div class="t">عدد المخازن</div><div class="v num" id="facWarehouses">—</div></div>
+      <div class="box"><div class="t">عمال مرتبطون بمواقع</div><div class="v num" id="facLinkedWorkers">—</div></div>
+      <div class="box"><div class="t">السيارات المسجلة</div><div class="v num" id="facVehicles">—</div></div>
+    </div>
+
+    <h2 class="sec">الفروع والمخازن</h2>
+    <p class="muted">كل عامل وكل سيارة يُربطان بموقع واحد (فرع أو مخزن). أضف موقعًا جديدًا وسيظهر فورًا في قوائم اختيار موقع العامل والسيارة وفلاتر القوائم، وتُحسب رواتب كل موقع في لوحة المتابعة. تعديل اسم موقع ينقل ارتباطات عماله وسياراته تلقائيًا، وحذف موقع ينقل ارتباطاته إلى أول موقع آخر.</p>
+    <div class="sec-actions">
+      <button class="btn" type="button" id="addSiteBtn">+ إضافة فرع / مخزن</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>الموقع</th><th>النوع</th><th>المدينة</th><th>العمال المرتبطون</th><th>السيارات</th><th></th></tr></thead>
+        <tbody id="sitesBody"></tbody>
+      </table>
+    </div>
+    <p class="muted" id="sitesEmpty" style="display:none">لا توجد فروع أو مخازن بعد — أضف أول موقع بالزر بالأعلى لبدء ربط العمال والسيارات به.</p>
+
+    <h2 class="sec">السيارات والسائقون</h2>
+    <p class="muted">سجّل سيارات المنشأة واربط كل سيارة بموقع عملها (فرع أو مخزن) وبالسائق المسؤول عنها — السائق يُختار من قائمة العمال، وتظهر السيارة المسندة إليه في ملفه الشخصي.</p>
+    <div class="sec-actions">
+      <button class="btn" type="button" id="addVehicleBtn">+ إضافة سيارة</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>السيارة</th><th>رقم اللوحة</th><th>الموقع</th><th>السائق</th><th>الحالة</th><th></th></tr></thead>
+        <tbody id="vehiclesBody"></tbody>
+      </table>
+    </div>
+    <p class="muted" id="vehiclesEmpty" style="display:none">لا توجد سيارات مسجلة بعد — أضف أول سيارة بالزر بالأعلى.</p>
+    <div class="note"><b>الربط يعمل فعليًا في هذا النموذج:</b> جرّب إضافة مخزن جديد ثم إضافة عامل واختيار المخزن موقعًا له، أو إسناد سيارة إلى سائق التوصيل وافتح ملفه من تبويب «العمال» لتجد السيارة في بياناته.</div>
+  </section>
+
   <!-- ============ USERS & PERMISSIONS ============ -->
   <section class="panel hidden" id="panel-users">
     <h2 class="sec">المستخدمون والصلاحيات</h2>
@@ -516,6 +575,7 @@
           <tr><td>اعتماد العمولات</td><td><span class="perm-y">✓</span></td><td><span class="perm-n">—</span></td><td><span class="perm-n">—</span></td><td><span class="perm-n">—</span></td></tr>
           <tr><td>حاسبة نهاية الخدمة</td><td><span class="perm-y">✓</span></td><td><span class="perm-y">✓</span></td><td><span class="perm-y">✓</span></td><td><span class="perm-n">—</span></td></tr>
           <tr><td>إدارة المستخدمين والصلاحيات</td><td><span class="perm-y">✓</span></td><td><span class="perm-n">—</span></td><td><span class="perm-n">—</span></td><td><span class="perm-n">—</span></td></tr>
+          <tr><td>بيانات المنشأة والفروع والمخازن والسيارات والسائقون</td><td><span class="perm-y">✓</span></td><td><span class="perm-y">✓</span></td><td><span class="perm-n">—</span></td><td><span class="perm-n">—</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -525,14 +585,14 @@
     <div class="danger-zone">
       <div style="flex:1;min-width:220px">
         <b>تصفير كامل — بدء من الصفر</b>
-        <p class="muted">يحذف <b>كل البيانات الحالية بما فيها البيانات التجريبية نفسها</b> — كل العمال والعمولات ومسير الرواتب والتنبيهات — فتفتح التطبيق على صفحة فارغة تمامًا (0 عامل) وتضيف بياناتك من الصفر. حسابات المستخدمين وكلمات المرور تبقى كما هي لكي تتمكن من تسجيل الدخول.</p>
+        <p class="muted">يحذف <b>كل البيانات الحالية بما فيها البيانات التجريبية نفسها</b> — كل العمال والعمولات ومسير الرواتب والتنبيهات وبيانات المنشأة وفروعها ومخازنها وسياراتها — فتفتح التطبيق على صفحة فارغة تمامًا (0 عامل) وتضيف بياناتك من الصفر. حسابات المستخدمين وكلمات المرور تبقى كما هي لكي تتمكن من تسجيل الدخول.</p>
       </div>
       <button class="btn danger" type="button" id="zeroDataBtn">تصفير كامل — بدء من الصفر</button>
     </div>
     <div class="restore-zone">
       <div style="flex:1;min-width:220px">
         <b>استعادة البيانات التجريبية</b>
-        <p class="muted">يرجع بالتطبيق إلى النسخة التجريبية الأصلية في أي وقت — 12 عاملًا وعمولاتهم ورواتبهم والمستخدمون وأرقام واتساب التنبيهات كما كانت عند أول تشغيل — ويحذف ما أضفته أثناء تجربة الصفر.</p>
+        <p class="muted">يرجع بالتطبيق إلى النسخة التجريبية الأصلية في أي وقت — 12 عاملًا وعمولاتهم ورواتبهم وبيانات المنشأة وفروعها ومخزنها وسياراتها والمستخدمون وأرقام واتساب التنبيهات كما كانت عند أول تشغيل — ويحذف ما أضفته أثناء تجربة الصفر.</p>
       </div>
       <button class="btn" type="button" id="resetDataBtn">استعادة البيانات التجريبية</button>
     </div>
@@ -565,7 +625,7 @@
   </section>
 
   <div class="note" style="max-width:1180px">
-    <b>هذا نموذج تجريبي (Prototype)</b> ببيانات وهمية بالكامل لغرض تجربة التصميم وتدفق الشاشات. جرّب: سجّل الخروج وادخل بحساب مختلف لتلاحظ اختلاف الصلاحيات، أضف عاملًا جديدًا، افتح ملف أي عامل من زر «الملف» أو «تعديل الراتب»: بحساب المالك أو المحاسب ستجد حقول تعديل الراتب الأساسي والبدلات وزر «حفظ تعديل الراتب» ثابتًا أسفل شاشة الملف، وأي حفظ ينعكس فورًا على المسير ويُسجَّل في سجل رواتب العامل، أما بحساب مديرة الموارد البشرية أو مشرف الفرع فالملف للاطّلاع فقط دون أي حقول تعديل، أضف عمولة بحساب المحاسب ثم اعتمدها بحساب المالك وشاهدها تُضاف إلى صافي الراتب، وولّد ملف الرواتب، وبحساب المالك افتح «المستخدمون والصلاحيات» لتسجيل رقم واتساب تنبيهات لأي مستخدم، أو لتصفير البيانات بالكامل — بما فيها البيانات التجريبية — والبدء من الصفر ثم استعادة النسخة التجريبية في أي وقت من نفس القسم. لا تُدخل بيانات حقيقية.
+    <b>هذا نموذج تجريبي (Prototype)</b> ببيانات وهمية بالكامل لغرض تجربة التصميم وتدفق الشاشات. جرّب: سجّل الخروج وادخل بحساب مختلف لتلاحظ اختلاف الصلاحيات، أضف عاملًا جديدًا، افتح ملف أي عامل من زر «الملف» أو «تعديل الراتب»: بحساب المالك أو المحاسب ستجد حقول تعديل الراتب الأساسي والبدلات وزر «حفظ تعديل الراتب» ثابتًا أسفل شاشة الملف، وأي حفظ ينعكس فورًا على المسير ويُسجَّل في سجل رواتب العامل، أما بحساب مديرة الموارد البشرية أو مشرف الفرع فالملف للاطّلاع فقط دون أي حقول تعديل، أضف عمولة بحساب المحاسب ثم اعتمدها بحساب المالك وشاهدها تُضاف إلى صافي الراتب، وولّد ملف الرواتب، وبحساب المالك افتح «المستخدمون والصلاحيات» لتسجيل رقم واتساب تنبيهات لأي مستخدم، أو لتصفير البيانات بالكامل — بما فيها البيانات التجريبية — والبدء من الصفر ثم استعادة النسخة التجريبية في أي وقت من نفس القسم، وافتح «بيانات المنشأة» (للمالك ومدير الموارد البشرية) لتعديل بيانات الشركة وإضافة فرع أو مخزن جديد وربط العمال به، وتسجيل السيارات وإسنادها إلى مواقعها وسائقيها. لا تُدخل بيانات حقيقية.
   </div>
 </div>
 
@@ -662,6 +722,7 @@
       <li>سيُحذف كل العمال — التجريبيون وأي عامل أضفته — وتصبح القائمة فارغة (0 عامل).</li>
       <li>ستُحذف كل العمولات ومسير الرواتب والتنبيهات المرتبطة بالعمال.</li>
       <li>ستُحذف كل تعديلات الرواتب وسجلاتها.</li>
+      <li>ستُحذف بيانات المنشأة وكل الفروع والمخازن والسيارات والسائقين المسجلين — وستدخلها من جديد من تبويب «بيانات المنشأة».</li>
       <li>ستبقى حسابات المستخدمين وكلمات المرور كما هي لكي تتمكن من الدخول والبدء من الصفر.</li>
     </ul>
     <p class="muted">يمكنك الرجوع في أي وقت: زر <b>«استعادة البيانات التجريبية»</b> في نفس قسم إدارة البيانات يعيد النسخة التجريبية كاملة. هل أنت متأكد أنك تريد التصفير الكامل؟</p>
@@ -679,6 +740,7 @@
     <p style="margin:6px 0 0">أنت على وشك <b>حذف البيانات الحالية</b> — سواء كانت بيانات أضفتها من الصفر أو تعديلات على التجربة — والعودة إلى <b>النسخة التجريبية الأصلية</b>:</p>
     <ul style="margin:8px 0;padding-inline-start:22px;font-size:14px;line-height:1.9">
       <li>سيعود 12 عاملًا تجريبيًا برواتبهم ومستنداتهم وسجلات رواتبهم الأصلية.</li>
+      <li>ستعود بيانات المنشأة وفروعها الثلاثة والمستودع المركزي وسياراتها الثلاث بسائقيها كما كانت.</li>
       <li>ستعود العمولات الأصلية وحالات اعتمادها كما كانت.</li>
       <li>سيُحذف أي عامل أو مستخدم أو عمولة أُضيفت أثناء التجربة، وستعود أرقام واتساب التنبيهات إلى المسجلة افتراضيًا.</li>
     </ul>
@@ -688,6 +750,44 @@
       <button class="btn ghost" type="button" id="resetCancel">إلغاء</button>
     </div>
   </div>
+</dialog>
+
+<!-- Add / edit site (branch or warehouse) dialog -->
+<dialog id="siteDlg" aria-labelledby="siteDlgTitle">
+  <form method="dialog" class="dlg-in" id="siteForm">
+    <h3 id="siteDlgTitle">إضافة فرع / مخزن</h3>
+    <p class="muted">سيظهر الموقع فورًا في قوائم ربط العمال والسيارات به وفي فلاتر القوائم.</p>
+    <div class="form-grid">
+      <div class="field"><label for="siteName">اسم الموقع *</label><input id="siteName" required placeholder="مثال: فرع حي الياسمين / مخزن الشمال"></div>
+      <div class="field"><label for="siteType">النوع</label>
+        <select id="siteType"><option value="branch">فرع</option><option value="warehouse">مخزن / مستودع</option></select></div>
+      <div class="field"><label for="siteCity">المدينة</label><input id="siteCity" placeholder="مثال: الرياض"></div>
+    </div>
+    <div class="dlg-actions">
+      <button class="btn" type="submit">حفظ الموقع</button>
+      <button class="btn ghost" type="button" id="siteCancel">إلغاء</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Add / edit vehicle dialog -->
+<dialog id="vehicleDlg" aria-labelledby="vehicleDlgTitle">
+  <form method="dialog" class="dlg-in" id="vehicleForm">
+    <h3 id="vehicleDlgTitle">إضافة سيارة</h3>
+    <p class="muted">اربط السيارة بموقع عملها وبالسائق المسؤول عنها من قائمة العمال.</p>
+    <div class="form-grid">
+      <div class="field"><label for="vehModel">نوع السيارة / الموديل *</label><input id="vehModel" required placeholder="مثال: تويوتا هايلوكس — مبردة"></div>
+      <div class="field"><label for="vehPlate">رقم اللوحة *</label><input id="vehPlate" required placeholder="مثال: أ ب ج 1234"></div>
+      <div class="field"><label for="vehSite">موقع العمل (فرع / مخزن)</label><select id="vehSite"></select></div>
+      <div class="field"><label for="vehDriver">السائق</label><select id="vehDriver"></select></div>
+      <div class="field"><label for="vehStatus">الحالة</label>
+        <select id="vehStatus"><option>نشطة</option><option>في الصيانة</option><option>متوقفة</option></select></div>
+    </div>
+    <div class="dlg-actions">
+      <button class="btn" type="submit">حفظ السيارة</button>
+      <button class="btn ghost" type="button" id="vehicleCancel">إلغاء</button>
+    </div>
+  </form>
 </dialog>
 
 <!-- Worker profile sheet -->
@@ -749,7 +849,7 @@
   </div>
 </div>
 
-<div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -799,9 +899,23 @@
     {name:"خالد سعيد الغامدي", nat:"سعودي", job:"مسؤول سلامة غذائية", site:"فرع حي النرجس", iqama:"1098•••••2", iqamaExp:"2028-01-19", insExp:"2027-05-30", healthExp:"2027-04-15", salary:7800, housing:1950, transport:800, iban:"SA90 8000 •••• 4419"},
     {name:"جون مارك رييس", nat:"فلبيني", job:"جزار", site:"فرع حي الملز", iqama:"2407•••••7", iqamaExp:"2027-04-11", insExp:"2027-04-11", healthExp:"2027-03-10", salary:3900, housing:975, transport:350, iban:"SA63 8000 •••• 2098"},
     {name:"أحمد فاروق حسين", nat:"مصري", job:"محاسب فرع", site:"الفرع الرئيسي", iqama:"2396•••••5", iqamaExp:"2027-01-08", insExp:"2026-12-28", healthExp:"2026-12-28", salary:5200, housing:1300, transport:500, iban:"SA37 8000 •••• 5526"},
-    {name:"سليم عبد الله الحربي", nat:"سعودي", job:"أمين مخزن", site:"الفرع الرئيسي", iqama:"1077•••••0", iqamaExp:"2027-11-25", insExp:"2027-06-14", healthExp:"2027-06-01", salary:4600, housing:1150, transport:450, iban:"SA81 8000 •••• 8843"},
+    {name:"سليم عبد الله الحربي", nat:"سعودي", job:"أمين مخزن", site:"المستودع المركزي", iqama:"1077•••••0", iqamaExp:"2027-11-25", insExp:"2027-06-14", healthExp:"2027-06-01", salary:4600, housing:1150, transport:450, iban:"SA81 8000 •••• 8843"},
     {name:"فيكرام سينغ راثور", nat:"هندي", job:"بائع أجبان وألبان", site:"فرع حي النرجس", iqama:"2419•••••2", iqamaExp:"2027-03-19", insExp:"2027-03-19", healthExp:"2027-02-15", salary:2700, housing:675, transport:300, iban:"SA08 8000 •••• 1275"},
     {name:"عمر فاروق شيخ", nat:"باكستاني", job:"بائع لحوم", site:"فرع حي الملز", iqama:"2405•••••1", iqamaExp:"2027-05-22", insExp:"2027-05-22", healthExp:"2027-05-01", salary:3100, housing:775, transport:300, iban:"SA49 8000 •••• 9902"}
+  ];
+
+  /* ---------- Facility, sites (branches / warehouses) & vehicles — demo data ---------- */
+  var facility={name:"أسواق النخبة للمواد الغذائية", activity:"تجارة تجزئة — سوبر ماركت", cr:"1010456789", city:"الرياض", address:"طريق الملك فهد — حي النرجس", phone:"+966 11 234 5678", email:"info@alnakheel-demo.sa"};
+  var sites=[
+    {name:"فرع حي النرجس", type:"branch", city:"الرياض"},
+    {name:"فرع حي الملز", type:"branch", city:"الرياض"},
+    {name:"الفرع الرئيسي", type:"branch", city:"الرياض"},
+    {name:"المستودع المركزي", type:"warehouse", city:"الرياض"}
+  ];
+  var vehicles=[
+    {model:"تويوتا هايلوكس — مبردة", plate:"أ ب ج 1234", site:"فرع حي الملز", driver:"عبد الله محمد خان", status:"نشطة"},
+    {model:"هيونداي H100 — صندوق نقل", plate:"د ر س 5678", site:"المستودع المركزي", driver:"", status:"نشطة"},
+    {model:"نيسان أورفان — نقل بضائع", plate:"هـ و ز 9012", site:"فرع حي النرجس", driver:"", status:"في الصيانة"}
   ];
 
   function daysUntil(dstr){ var d=new Date(dstr+"T00:00:00"); return Math.round((d-TODAY)/86400000); }
@@ -946,6 +1060,7 @@
       kvRow("انتهاء الشهادة الصحية", w.healthExp?expCell(w.healthExp):"—")+
       kvRow("المهنة",w.job)+
       kvRow("فرع العمل",w.site)+
+      kvRow("السيارة المسندة",vehicleForDriver(w.name))+
       kvRow("IBAN",'<span class="num" dir="ltr">'+w.iban+'</span>');
     var ot=overtime[w.name]||0, dd=deduct[w.name]||0, cm=commissionApprovedFor(w.name);
     var gross=w.salary+w.housing+w.transport, net=gross+ot+cm-dd;
@@ -1153,7 +1268,7 @@
   var tabBtns=document.querySelectorAll(".tabs [data-tab]");
   function showTab(name){
     tabBtns.forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-tab")===name ? "true":"false"); });
-    ["dash","workers","alerts","payroll","commissions","eos","users"].forEach(function(t){
+    ["dash","workers","alerts","payroll","commissions","eos","facility","users"].forEach(function(t){
       document.getElementById("panel-"+t).classList.toggle("hidden", t!==name);
     });
   }
@@ -1266,6 +1381,7 @@
     payroll:["owner","accountant"],
     commissions:["owner","accountant","supervisor"],
     eos:["owner","manager","accountant"],
+    facility:["owner","manager"],
     users:["owner"]
   };
   var ACT_PERMS={
@@ -1276,6 +1392,7 @@
     addCommission:["owner","accountant"],
     approveCommission:["owner"],
     manageUsers:["owner"],
+    manageFacility:["owner","manager"],
     resetData:["owner"]
   };
   var currentUser=null;
@@ -1404,7 +1521,7 @@
     document.getElementById("addUserBtn").style.display=can("manageUsers")?"":"none";
     document.getElementById("resetDataBtn").style.display=can("resetData")?"":"none";
     var zb=document.getElementById("zeroDataBtn"); if(zb) zb.style.display=can("resetData")?"":"none";
-    renderWorkers(); renderPayroll(); renderCommissions(); renderUsers();
+    renderSiteSelects(); renderWorkers(); renderPayroll(); renderCommissions(); renderUsers(); renderFacility(); fillFacilityForm();
     if(typeof updateDataStateUI==="function") updateDataStateUI();
     updateKpiCards();
     var home={owner:"dash", manager:"workers", accountant:"payroll", supervisor:"commissions"}[currentUser.role];
@@ -1428,7 +1545,7 @@
     document.getElementById("loginView").classList.add("hidden");
     document.getElementById("appView").classList.remove("hidden");
     applySession();
-    showToast("أهلًا "+u.name+" — دخلت بصلاحيات: "+u.roleLabel);
+    showToast("أهلًا بك "+u.name+" — صلاحياتك: "+u.roleLabel+". كل ما تراه الآن مهيأ لدورك فقط.", "تم تسجيل الدخول بنجاح");
   });
   document.getElementById("logoutBtn").addEventListener("click",function(){
     closeProfile();
@@ -1460,17 +1577,248 @@
     showToast("تمت إضافة «"+name+"» إلى قائمة العمال والمسير");
   });
 
-  /* ---------- Toast ---------- */
+  /* ---------- Facility data, sites & vehicles: rendering and linking ---------- */
+  function sitesByType(t){ return sites.filter(function(s){ return s.type===t; }); }
+  function siteTypeLabel(t){ return t==="warehouse" ? "مخزن / مستودع" : "فرع"; }
+  function workersAt(siteName){ var n=0; workers.forEach(function(w){ if(w.site===siteName) n++; }); return n; }
+  function vehiclesAt(siteName){ var n=0; vehicles.forEach(function(v){ if(v.site===siteName) n++; }); return n; }
+  function vehicleForDriver(name){
+    var found=null;
+    vehicles.forEach(function(v){ if(v.driver===name) found=v; });
+    return found ? found.model+'<div class="wsub">لوحة <span class="num">'+found.plate+'</span>'+(found.site?' — '+found.site:'')+'</div>' : "—";
+  }
+  function sitesSummary(){
+    var b=sitesByType("branch").length, wh=sitesByType("warehouse").length, parts=[];
+    if(b) parts.push("في "+(b===1?"فرع واحد":b===2?"فرعين":b+" فروع"));
+    if(wh) parts.push(wh===1?"مخزن واحد":wh===2?"مخزنين":wh+" مخازن");
+    return parts.length?parts.join(" و "):"لا توجد فروع أو مخازن بعد";
+  }
+  function updateFacilityLine(){
+    var el=document.getElementById("facilityLine"); if(!el) return;
+    el.textContent = facility.name
+      ? facility.name+" — "+facility.activity+(facility.city?"، "+facility.city:"")+(isZeroMode?"":" (بيانات تجريبية)")
+      : "منشأة جديدة — أكمل بيانات المنشأة والفروع والمخازن من تبويب «بيانات المنشأة»";
+  }
+  function fillFacilityForm(){
+    document.getElementById("facName").value=facility.name||"";
+    var facAct=document.getElementById("facActivity");
+    if(facility.activity) facAct.value=facility.activity; else facAct.selectedIndex=0;
+    document.getElementById("facCr").value=facility.cr||"";
+    document.getElementById("facCity").value=facility.city||"";
+    document.getElementById("facAddress").value=facility.address||"";
+    document.getElementById("facPhone").value=facility.phone||"";
+    document.getElementById("facEmail").value=facility.email||"";
+  }
+  document.getElementById("facSaveBtn").addEventListener("click",function(){
+    var nm=document.getElementById("facName").value.trim();
+    if(!nm){ showToast("أدخل اسم المنشأة أولًا قبل الحفظ"); document.getElementById("facName").focus(); return; }
+    facility={
+      name:nm,
+      activity:document.getElementById("facActivity").value,
+      cr:document.getElementById("facCr").value.trim(),
+      city:document.getElementById("facCity").value.trim(),
+      address:document.getElementById("facAddress").value.trim(),
+      phone:document.getElementById("facPhone").value.trim(),
+      email:document.getElementById("facEmail").value.trim()
+    };
+    updateFacilityLine();
+    showToast("ظهر اسم المنشأة الجديد في رأس التطبيق، وستُستخدم هذه البيانات في التقارير وملفات الرواتب.", "تم حفظ بيانات المنشأة «"+nm+"»");
+  });
+  function renderSiteSelects(){
+    var opts=sites.map(function(s){ return "<option>"+s.name+"</option>"; }).join("");
+    [["wSite"],["paySite"]].forEach(function(pair){
+      var sel=document.getElementById(pair[0]); if(!sel) return;
+      var cur=sel.value;
+      sel.innerHTML='<option value="">كل الفروع والمخازن</option>'+opts;
+      if(sites.some(function(s){ return s.name===cur; })) sel.value=cur;
+    });
+    var fs=document.getElementById("fSite");
+    if(fs) fs.innerHTML=sites.length?opts:'<option value="">— أضف فرعًا أو مخزنًا أولًا من «بيانات المنشأة» —</option>';
+    var vs=document.getElementById("vehSite");
+    if(vs) vs.innerHTML=sites.length?opts:'<option value="">— لا توجد مواقع بعد —</option>';
+  }
+  function renderFacility(){
+    document.getElementById("facBranches").textContent=sitesByType("branch").length;
+    document.getElementById("facWarehouses").textContent=sitesByType("warehouse").length;
+    var linked=0; workers.forEach(function(w){ if(sites.some(function(s){ return s.name===w.site; })) linked++; });
+    document.getElementById("facLinkedWorkers").textContent=linked+" / "+workers.length;
+    document.getElementById("facVehicles").textContent=vehicles.length;
+    document.getElementById("sitesBody").innerHTML=sites.map(function(s){
+      var i=sites.indexOf(s);
+      return '<tr><td class="head-cell"><div><div class="wname">'+s.name+'</div><div class="wsub">'+siteTypeLabel(s.type)+(s.city?' — '+s.city:'')+'</div></div></td>'+
+      '<td data-l="النوع"><span class="pill '+(s.type==="warehouse"?"gray":"ok")+'">'+(s.type==="warehouse"?"مخزن":"فرع")+'</span></td>'+
+      '<td data-l="المدينة">'+(s.city||"—")+'</td>'+
+      '<td data-l="العمال المرتبطون"><span class="num">'+workersAt(s.name)+'</span> عامل</td>'+
+      '<td data-l="السيارات"><span class="num">'+vehiclesAt(s.name)+'</span></td>'+
+      '<td class="head-cell"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn ghost small" type="button" data-site-edit="'+i+'">تعديل</button><button class="btn ghost small" type="button" data-site-del="'+i+'">حذف</button></div></td></tr>';
+    }).join("");
+    document.getElementById("sitesEmpty").style.display=sites.length?"none":"block";
+    document.getElementById("vehiclesBody").innerHTML=vehicles.map(function(v){
+      var i=vehicles.indexOf(v);
+      var stPill=v.status==="نشطة"?'<span class="pill ok">نشطة</span>':(v.status==="في الصيانة"?'<span class="pill warn">في الصيانة</span>':'<span class="pill gray">متوقفة</span>');
+      return '<tr><td class="head-cell"><div class="wname">'+v.model+'</div></td>'+
+      '<td data-l="رقم اللوحة"><span class="num">'+v.plate+'</span></td>'+
+      '<td data-l="الموقع">'+(v.site||"—")+'</td>'+
+      '<td data-l="السائق">'+(v.driver?'<b>'+v.driver+'</b>':'<span class="pill warn">بانتظار إسناد سائق</span>')+'</td>'+
+      '<td data-l="الحالة">'+stPill+'</td>'+
+      '<td class="head-cell"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn ghost small" type="button" data-veh-edit="'+i+'">تعديل</button><button class="btn ghost small" type="button" data-veh-del="'+i+'">حذف</button></div></td></tr>';
+    }).join("");
+    document.getElementById("vehiclesEmpty").style.display=vehicles.length?"none":"block";
+    var se=document.querySelectorAll("[data-site-edit]");
+    for(var a=0;a<se.length;a++){ se[a].addEventListener("click",function(){ openSiteDlg(parseInt(this.getAttribute("data-site-edit"),10)); }); }
+    var sd=document.querySelectorAll("[data-site-del]");
+    for(var b=0;b<sd.length;b++){ sd[b].addEventListener("click",function(){ deleteSite(parseInt(this.getAttribute("data-site-del"),10)); }); }
+    var ve=document.querySelectorAll("[data-veh-edit]");
+    for(var c=0;c<ve.length;c++){ ve[c].addEventListener("click",function(){ openVehicleDlg(parseInt(this.getAttribute("data-veh-edit"),10)); }); }
+    var vd=document.querySelectorAll("[data-veh-del]");
+    for(var d=0;d<vd.length;d++){ vd[d].addEventListener("click",function(){ deleteVehicle(parseInt(this.getAttribute("data-veh-del"),10)); }); }
+    updateFacilityLine();
+  }
+  function refreshSiteLinks(){
+    renderSiteSelects(); renderFacility(); renderWorkers(); renderPayroll(); renderDashSide();
+  }
+  /* Sites dialog — add / edit, rename cascades to workers & vehicles */
+  var siteDlg=document.getElementById("siteDlg"), siteEditIdx=-1;
+  function openSiteDlg(idx){
+    siteEditIdx=(typeof idx==="number"&&idx>=0)?idx:-1;
+    var s=siteEditIdx>-1?sites[siteEditIdx]:null;
+    document.getElementById("siteDlgTitle").textContent=s?("تعديل: "+s.name):"إضافة فرع / مخزن";
+    document.getElementById("siteName").value=s?s.name:"";
+    document.getElementById("siteType").value=s?s.type:"branch";
+    document.getElementById("siteCity").value=s?(s.city||""):"";
+    if(siteDlg.showModal) siteDlg.showModal();
+  }
+  document.getElementById("addSiteBtn").addEventListener("click",function(){ openSiteDlg(-1); });
+  document.getElementById("siteCancel").addEventListener("click",function(){ siteDlg.close(); });
+  document.getElementById("siteForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var nm=document.getElementById("siteName").value.trim();
+    if(!nm) return;
+    var dup=sites.some(function(s,i){ return s.name===nm && i!==siteEditIdx; });
+    if(dup){ showToast("يوجد موقع بنفس الاسم «"+nm+"» — اختر اسمًا مختلفًا"); return; }
+    var tp=document.getElementById("siteType").value, ct=document.getElementById("siteCity").value.trim();
+    if(siteEditIdx>-1){
+      var oldName=sites[siteEditIdx].name;
+      sites[siteEditIdx]={name:nm, type:tp, city:ct};
+      if(oldName!==nm){
+        workers.forEach(function(w){ if(w.site===oldName) w.site=nm; });
+        vehicles.forEach(function(v){ if(v.site===oldName) v.site=nm; });
+      }
+      showToast("تم تحديث بيانات الموقع، وانتقل العمال والسيارات المرتبطون به إلى الاسم الجديد تلقائيًا.", "تم تعديل «"+nm+"»");
+    } else {
+      sites.push({name:nm, type:tp, city:ct});
+      showToast("أصبح «"+nm+"» متاحًا الآن لربط العمال والسيارات به من قوائم الاختيار.", "تمت إضافة "+(tp==="warehouse"?"مخزن":"فرع")+" جديد");
+    }
+    siteDlg.close();
+    refreshSiteLinks();
+  });
+  function deleteSite(idx){
+    var s=sites[idx]; if(!s) return;
+    var n=workersAt(s.name), vn=vehiclesAt(s.name);
+    if((n>0||vn>0) && sites.length===1){
+      showToast("لا يمكن حذف «"+s.name+"» لأنه الموقع الوحيد ومرتبط به عمال أو سيارات — أضف موقعًا آخر أولًا ثم احذفه.");
+      return;
+    }
+    var fallback=null;
+    sites.forEach(function(x){ if(!fallback && x!==s) fallback=x; });
+    sites.splice(idx,1);
+    if(fallback){
+      workers.forEach(function(w){ if(w.site===s.name) w.site=fallback.name; });
+      vehicles.forEach(function(v){ if(v.site===s.name) v.site=fallback.name; });
+    }
+    refreshSiteLinks();
+    showToast((n>0||vn>0)
+      ? "نُقل "+n+" عامل و "+vn+" سيارة من «"+s.name+"» إلى «"+(fallback?fallback.name:"")+"» تلقائيًا."
+      : "تم حذف الموقع — لم تكن له أي ارتباطات.", "تم حذف «"+s.name+"»");
+  }
+  /* Vehicles dialog — link each vehicle to a site and a driver (worker) */
+  var vehicleDlg=document.getElementById("vehicleDlg"), vehEditIdx=-1;
+  function fillVehicleDrivers(selName){
+    document.getElementById("vehDriver").innerHTML='<option value="">— بدون سائق —</option>'+workers.map(function(w){
+      return '<option value="'+w.name+'"'+(w.name===selName?" selected":"")+'>'+w.name+" — "+w.job+'</option>';
+    }).join("");
+  }
+  function openVehicleDlg(idx){
+    vehEditIdx=(typeof idx==="number"&&idx>=0)?idx:-1;
+    var v=vehEditIdx>-1?vehicles[vehEditIdx]:null;
+    document.getElementById("vehicleDlgTitle").textContent=v?("تعديل: "+v.model):"إضافة سيارة";
+    renderSiteSelects();
+    document.getElementById("vehModel").value=v?v.model:"";
+    document.getElementById("vehPlate").value=v?v.plate:"";
+    document.getElementById("vehSite").value=v?(v.site||""):"";
+    document.getElementById("vehStatus").value=v?v.status:"نشطة";
+    fillVehicleDrivers(v?v.driver:"");
+    if(vehicleDlg.showModal) vehicleDlg.showModal();
+  }
+  document.getElementById("addVehicleBtn").addEventListener("click",function(){ openVehicleDlg(-1); });
+  document.getElementById("vehicleCancel").addEventListener("click",function(){ vehicleDlg.close(); });
+  document.getElementById("vehicleForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var md=document.getElementById("vehModel").value.trim(), pl=document.getElementById("vehPlate").value.trim();
+    if(!md||!pl) return;
+    var data={model:md, plate:pl, site:document.getElementById("vehSite").value, driver:document.getElementById("vehDriver").value, status:document.getElementById("vehStatus").value};
+    if(vehEditIdx>-1){
+      vehicles[vehEditIdx]=data;
+      showToast("تم تحديث بيانات السيارة وربطها بموقعها وسائقها الحاليين.", "تم تعديل السيارة");
+    } else {
+      vehicles.push(data);
+      showToast(data.driver
+        ? "أُسندت السيارة إلى السائق "+data.driver+(data.site?" في "+data.site:"")+" — ستظهر في ملفه الشخصي."
+        : "سُجّلت السيارة بدون سائق — أسندها إلى سائق من زر «تعديل» في أي وقت.", "تمت إضافة سيارة");
+    }
+    vehicleDlg.close();
+    renderFacility();
+  });
+  function deleteVehicle(idx){
+    var v=vehicles[idx]; if(!v) return;
+    vehicles.splice(idx,1);
+    renderFacility();
+    showToast("تم حذف السيارة «"+v.model+"» (لوحة "+v.plate+") من سجل سيارات المنشأة.", "تم حذف السيارة");
+  }
+  /* Dashboard side panel — salary distribution per site, computed live */
+  function renderDashSide(){
+    var side=document.getElementById("dashSide"); if(!side) return;
+    if(isZeroMode){
+      side.innerHTML='<h2 class="sec">توزيع الرواتب حسب الفرع والمخزن</h2><p class="muted">لا توجد بيانات توزيع بعد — أضف فروعك ومخازنك وعمالك من تبويب «بيانات المنشأة» و«العمال» وستُبنى الإحصاءات من بياناتك.</p><h2 class="sec">حالة الامتثال</h2><p class="muted">لا توجد بيانات امتثال بعد في وضع البدء من الصفر.</p>';
+      return;
+    }
+    var rows=sites.map(function(s){
+      var tot=0;
+      workers.forEach(function(w){ if(w.site===s.name) tot+=w.salary+w.housing+w.transport+(overtime[w.name]||0)+commissionApprovedFor(w.name)-(deduct[w.name]||0); });
+      return {name:s.name, type:s.type, tot:tot};
+    }).filter(function(r){ return r.tot>0; });
+    var max=1; rows.forEach(function(r){ if(r.tot>max) max=r.tot; });
+    var bars=rows.map(function(r){
+      return '<div class="bar-row"><span>'+r.name+'</span><div class="bar'+(r.type==="warehouse"?" amber":"")+'"><i style="width:'+Math.round(r.tot/max*100)+'%"></i></div><span class="num">'+fmtNum(r.tot)+' ر.س</span></div>';
+    }).join("");
+    side.innerHTML='<h2 class="sec">توزيع الرواتب حسب الفرع والمخزن</h2>'+(bars||'<p class="muted">لا توجد رواتب موزعة على المواقع بعد.</p>')+
+      '<h2 class="sec">حالة الامتثال</h2>'+
+      '<div class="bar-row"><span>رواتب أكتوبر رُفعت في موعدها</span><div class="bar"><i style="width:100%"></i></div><span class="num">100%</span></div>'+
+      '<div class="bar-row"><span>إقامات سارية</span><div class="bar amber"><i style="width:92%"></i></div><span class="num">92%</span></div>'+
+      '<div class="bar-row"><span>عقود موثقة على قوى</span><div class="bar"><i style="width:100%"></i></div><span class="num">100%</span></div>'+
+      '<div class="bar-row"><span>شهادات صحية سارية (غذاء)</span><div class="bar amber"><i style="width:92%"></i></div><span class="num">92%</span></div>'+
+      '<p class="muted">نسبة السعودة الحالية: <b class="num">18%</b> — نطاقات التجزئة الغذائية تتطلب الالتزام بنسبة التوطين المعتمدة لنشاط السوبر ماركت.</p>';
+  }
+
+  /* ---------- Toast — branded floating notification card ---------- */
   var toastTimer=null;
-  function showToast(msg){
+  var TOAST_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  function showToast(msg, title){
     var t=document.getElementById("toast");
-    t.textContent=msg; t.classList.add("show");
+    t.innerHTML='<div class="toast-in"><div class="toast-ic">'+TOAST_CHECK+'</div><div class="toast-body">'+
+      (title
+        ? '<div class="toast-title">'+title+'</div><div class="toast-msg">'+msg+'</div>'
+        : '<div class="toast-title">'+msg+'</div>')+
+      '</div></div><div class="toast-bar"><i></i></div>';
+    t.classList.remove("show");
+    void t.offsetWidth; /* restart the entrance + progress animation on repeat calls */
+    t.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer=setTimeout(function(){ t.classList.remove("show"); },3600);
   }
 
   /* ---------- Data state: full wipe to zero + restore demo (owner only) ---------- */
-  var INITIAL_DATA=JSON.parse(JSON.stringify({workers:workers, commissions:commissions, overtime:overtime, deduct:deduct, users:USERS}));
+  var INITIAL_DATA=JSON.parse(JSON.stringify({workers:workers, commissions:commissions, overtime:overtime, deduct:deduct, users:USERS, facility:facility, sites:sites, vehicles:vehicles}));
   function updateDataStateUI(){
     var note=document.getElementById("dataStateNote");
     if(note){
@@ -1487,23 +1835,12 @@
     var finesEl=document.getElementById("kpiFines");
     if(finesEl) finesEl.textContent=isZeroMode ? "0" : "23,000";
     var wSub=document.getElementById("kpiWorkersSub");
-    if(wSub) wSub.textContent=isZeroMode ? (workers.length===0 ? "لا يوجد عمال بعد — وضع الصفر" : "بياناتك الخاصة من الصفر") : "في 3 فروع";
+    if(wSub) wSub.textContent=isZeroMode ? (workers.length===0 ? "لا يوجد عمال بعد — وضع الصفر" : "بياناتك الخاصة من الصفر") : sitesSummary();
     var zrb=document.getElementById("zeroRestoreBtn");
     if(zrb) zrb.style.display=can("resetData") ? "" : "none";
     var zaw=document.getElementById("zeroAddWorkerBtn");
     if(zaw) zaw.style.display=can("addWorker") ? "" : "none";
-    var side=document.getElementById("dashSide");
-    if(side){
-      if(isZeroMode){
-        if(!side.getAttribute("data-zero")){
-          side.setAttribute("data-zero","1");
-          side.innerHTML='<h2 class="sec">توزيع الرواتب حسب الفرع</h2><p class="muted">لا توجد بيانات توزيع بعد — هذه الأرقام كانت خاصة بالبيانات التجريبية. أضف عمالًا ورواتبهم وستُبنى تجربتك من بياناتك.</p><h2 class="sec">حالة الامتثال</h2><p class="muted">لا توجد بيانات امتثال بعد في وضع البدء من الصفر.</p>';
-        }
-      } else if(side.getAttribute("data-zero")){
-        side.removeAttribute("data-zero");
-        side.innerHTML=DASH_SIDE_HTML;
-      }
-    }
+    renderDashSide();
   }
   function clearFiltersAndRender(){
     closeProfile();
@@ -1512,7 +1849,7 @@
     document.getElementById("wSite").value="";
     document.getElementById("wStatus").value="";
     document.getElementById("paySite").value="";
-    renderWorkers(); renderAlerts(); renderPayroll(); renderCommissions(); renderUsers();
+    renderSiteSelects(); renderWorkers(); renderAlerts(); renderPayroll(); renderCommissions(); renderUsers(); renderFacility();
     updateDataStateUI();
   }
   function openRestoreDlg(){
@@ -1532,9 +1869,13 @@
     commissions=[];
     overtime={};
     deduct={};
+    sites=[];
+    vehicles=[];
+    facility={name:"", activity:"", cr:"", city:"", address:"", phone:"", email:""};
     isZeroMode=true;
     zeroDlg.close();
     clearFiltersAndRender();
+    fillFacilityForm();
     showTab("dash");
     showToast("تم تصفير كل البيانات — بما فيها التجريبية. الآن تبدأ من الصفر: أضف أول عامل من تبويب «العمال»");
   });
@@ -1556,14 +1897,18 @@
     overtime=JSON.parse(JSON.stringify(INITIAL_DATA.overtime));
     deduct=JSON.parse(JSON.stringify(INITIAL_DATA.deduct));
     USERS=JSON.parse(JSON.stringify(INITIAL_DATA.users));
+    facility=JSON.parse(JSON.stringify(INITIAL_DATA.facility));
+    sites=JSON.parse(JSON.stringify(INITIAL_DATA.sites));
+    vehicles=JSON.parse(JSON.stringify(INITIAL_DATA.vehicles));
     isZeroMode=false;
     if(currentUser){ USERS.forEach(function(x){ if(x.email===currentUser.email) currentUser=x; }); }
     resetDlg.close();
     clearFiltersAndRender();
+    fillFacilityForm();
     showToast("تمت استعادة البيانات التجريبية — عاد التطبيق إلى نسخته التجريبية الأصلية (12 عاملًا)");
   });
 
-  renderWorkers(); renderAlerts(); renderPayroll(); updateDataStateUI();
+  renderSiteSelects(); renderWorkers(); renderAlerts(); renderPayroll(); renderFacility(); fillFacilityForm(); updateDataStateUI();
 })();
 </script>
 </body>
