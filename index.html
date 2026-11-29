@@ -218,6 +218,13 @@
   .bar.amber i{background:var(--amber)} .bar.red i{background:var(--red)}
 
   .note{border:1px dashed var(--amber);background:var(--amber-soft);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:18px}
+  /* ===== WhatsApp real test ===== */
+  .wa-test{border:1px solid var(--brand);background:var(--brand-soft);border-radius:12px;padding:16px}
+  .wa-test textarea{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:14px;line-height:1.7;min-height:104px;resize:vertical;width:100%}
+  .btn.wa{background:#128C4B;border-color:#128C4B;color:#fff}
+  .btn.wa:hover{background:#0E7A3F;border-color:#0E7A3F}
+  .wa-err{display:none;background:var(--red-soft);color:var(--red);border:1px solid var(--red);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;margin-top:10px}
+  .wa-err.show{display:block}
   /* ===== Subscription plans ===== */
   .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   @media(max-width:860px){.plans{grid-template-columns:1fr}}
@@ -441,7 +448,7 @@
   <!-- ============ ALERTS ============ -->
   <section class="panel hidden" id="panel-alerts">
     <h2 class="sec">تنبيهات الانتهاء والامتثال</h2>
-    <p class="muted">النظام يرسل تنبيهات تلقائية قبل الانتهاء بـ 90 و60 و30 يومًا على الجوال والبريد وواتساب المسؤول. الشهادة الصحية إلزامية لكل من يتعامل مع الغذاء، وانتهاؤها يعرّض الفرع لمخالفة بلدية.</p>
+    <p class="muted">النظام يرسل تنبيهات تلقائية قبل الانتهاء بـ 90 و60 و30 يومًا على الجوال والبريد وواتساب المسؤول. الشهادة الصحية إلزامية لكل من يتعامل مع الغذاء، وانتهاؤها يعرّض الفرع لمخالفة بلدية. ولتجربة إرسال واتساب حقيقية الآن — رسالة فعلية تصل إلى رقمك — افتح تبويب «المستخدمون والصلاحيات» (للمالك) واستخدم قسم «اختبار واتساب حقيقي».</p>
     <div class="afilters" id="alertFilters" role="group" aria-label="تصفية التنبيهات"></div>
     <p class="muted" id="alertsFilterNote" style="margin-top:8px" role="status"></p>
     <div id="allAlerts" style="margin-top:10px"></div>
@@ -600,6 +607,26 @@
         <tbody id="usersBody"></tbody>
       </table>
     </div>
+    <h2 class="sec">اختبار واتساب حقيقي — أرسل تنبيهًا تجريبيًا إلى رقمك الآن</h2>
+    <div class="wa-test">
+      <p style="margin:0">هل تريد التأكد أن الإشعارات تصل فعلًا؟ اكتب رقمك — مصريًا أو سعوديًا أو أي رقم عليه واتساب — واختر تنبيهًا، ثم اضغط زر الإرسال: سيفتح واتساب عندك (التطبيق على الجوال أو واتساب ويب) والرسالة مكتوبة وجاهزة فيه، اضغط «إرسال» داخل واتساب وستصل رسالة واتساب حقيقية إلى الرقم الذي كتبته فعلًا. جرّب برقمك الشخصي لترى الرسالة تصلك بنفسك.</p>
+      <div class="form-grid">
+        <div class="field"><label for="waTestNum">رقم الواتساب للتجربة</label><input id="waTestNum" type="tel" dir="ltr" style="text-align:left" placeholder="01xxxxxxxxx أو 05xxxxxxxx أو +20… / +966…" autocomplete="tel">
+          <span class="muted" style="font-size:12px">يُقبل الرقم المحلي (مصري يبدأ بـ 01، سعودي يبدأ بـ 05) أو الرقم الدولي بكود الدولة — وسيحوّله التطبيق تلقائيًا إلى صيغة واتساب الدولية.</span></div>
+        <div class="field"><label for="waTestKind">التنبيه التجريبي</label>
+          <select id="waTestKind">
+            <option value="iqama">انتهاء إقامة قريب — راجيش كومار سينغ</option>
+            <option value="health">شهادة صحية وتأمين منتهيان — محمد شفيق الإسلام</option>
+            <option value="payroll">مسير الرواتب جاهز للاعتماد</option>
+          </select></div>
+      </div>
+      <div class="field" style="margin-top:12px"><label for="waTestMsg">نص الرسالة (يمكنك تعديله قبل الإرسال)</label><textarea id="waTestMsg"></textarea></div>
+      <div class="wa-err" id="waTestErr" role="alert"></div>
+      <div class="dlg-actions" style="margin-top:14px">
+        <button class="btn wa" type="button" id="waTestBtn">إرسال تنبيه تجريبي عبر واتساب</button>
+      </div>
+      <p class="muted" style="margin:12px 0 0"><b>بصراحة — ما الفرق بين هذا الزر والإرسال التلقائي؟</b> الإرسال التلقائي الكامل، أي رسائل تصل إلى المسؤولين من تلقاء نفسها دون أن يفتح أحد واتساب ويضغط «إرسال»، يحتاج ربط <b>WhatsApp Business API</b> الرسمي وخادمًا يعمل في الخلفية — وهذا جزء من النسخة الفعلية من «مسير»، لا من هذا النموذج التجريبي الثابت. أما زر الاختبار بالأعلى فهو الطريقة الحقيقية للتجربة الآن: يفتح واتساب فعليًا برسالة التنبيه جاهزة، وبضغطة «إرسال» واحدة منك تصل الرسالة حقيقةً إلى الرقم — بنفس النص الذي سترسله النسخة الفعلية تلقائيًا. وتستطيع أيضًا إرسال تنبيه تجريبي مباشرة إلى الرقم المسجل لأي مستخدم من زر «إرسال تنبيه تجريبي» بجوار اسمه في الجدول بالأعلى.</p>
+    </div>
     <h2 class="sec">مصفوفة الصلاحيات حسب الدور</h2>
     <div class="tbl-wrap">
       <table class="mx">
@@ -668,7 +695,7 @@
   </section>
 
   <div class="note" style="max-width:1180px">
-    <b>هذا نموذج تجريبي (Prototype)</b> ببيانات وهمية بالكامل لغرض تجربة التصميم وتدفق الشاشات. جرّب: سجّل الخروج وادخل بحساب مختلف لتلاحظ اختلاف الصلاحيات، أضف عاملًا جديدًا، افتح ملف أي عامل من زر «الملف» أو «تعديل الراتب»: بحساب المالك أو المحاسب ستجد حقول تعديل الراتب الأساسي والبدلات وزر «حفظ تعديل الراتب» ثابتًا أسفل شاشة الملف، وأي حفظ ينعكس فورًا على المسير ويُسجَّل في سجل رواتب العامل، أما بحساب مديرة الموارد البشرية أو مشرف الفرع فالملف للاطّلاع فقط دون أي حقول تعديل، أضف عمولة بحساب المحاسب ثم اعتمدها بحساب المالك وشاهدها تُضاف إلى صافي الراتب، وولّد ملف الرواتب، وبحساب المالك افتح «المستخدمون والصلاحيات» لتسجيل رقم واتساب تنبيهات لأي مستخدم، أو لتصفير البيانات بالكامل — بما فيها البيانات التجريبية — والبدء من الصفر ثم استعادة النسخة التجريبية في أي وقت من نفس القسم، وافتح «بيانات المنشأة» (للمالك ومدير الموارد البشرية) لتعديل بيانات الشركة وإضافة فرع أو مخزن جديد وربط العمال به، وتسجيل السيارات وإسنادها إلى مواقعها وسائقيها، وافتح «الاشتراك والفواتير» (للمالك والمحاسب) لترى كيف يُحسب الاشتراك الشهري بعدد العمال الحالي وسعر العامل وحد الباقة، وجرّب ترقية الباقة بحساب المالك وملاحظة توقف إضافة العمال عند بلوغ حد الباقة الحالية. لا تُدخل بيانات حقيقية.
+    <b>هذا نموذج تجريبي (Prototype)</b> ببيانات وهمية بالكامل لغرض تجربة التصميم وتدفق الشاشات. جرّب: سجّل الخروج وادخل بحساب مختلف لتلاحظ اختلاف الصلاحيات، أضف عاملًا جديدًا، افتح ملف أي عامل من زر «الملف» أو «تعديل الراتب»: بحساب المالك أو المحاسب ستجد حقول تعديل الراتب الأساسي والبدلات وزر «حفظ تعديل الراتب» ثابتًا أسفل شاشة الملف، وأي حفظ ينعكس فورًا على المسير ويُسجَّل في سجل رواتب العامل، أما بحساب مديرة الموارد البشرية أو مشرف الفرع فالملف للاطّلاع فقط دون أي حقول تعديل، أضف عمولة بحساب المحاسب ثم اعتمدها بحساب المالك وشاهدها تُضاف إلى صافي الراتب، وولّد ملف الرواتب، وبحساب المالك افتح «المستخدمون والصلاحيات» لتسجيل رقم واتساب تنبيهات لأي مستخدم ولتجربة إرسال واتساب حقيقي إلى رقمك — مصري أو سعودي أو غيره — من قسم «اختبار واتساب حقيقي» في نفس الشاشة (يفتح واتساب برسالة التنبيه جاهزة عبر wa.me؛ والإرسال التلقائي الكامل يحتاج WhatsApp Business API في النسخة الفعلية)، أو لتصفير البيانات بالكامل — بما فيها البيانات التجريبية — والبدء من الصفر ثم استعادة النسخة التجريبية في أي وقت من نفس القسم، وافتح «بيانات المنشأة» (للمالك ومدير الموارد البشرية) لتعديل بيانات الشركة وإضافة فرع أو مخزن جديد وربط العمال به، وتسجيل السيارات وإسنادها إلى مواقعها وسائقيها، وافتح «الاشتراك والفواتير» (للمالك والمحاسب) لترى كيف يُحسب الاشتراك الشهري بعدد العمال الحالي وسعر العامل وحد الباقة، وجرّب ترقية الباقة بحساب المالك وملاحظة توقف إضافة العمال عند بلوغ حد الباقة الحالية. لا تُدخل بيانات حقيقية.
   </div>
 </div>
 
@@ -1585,10 +1612,21 @@
       '<td data-l="واتساب التنبيهات">'+waCell+'</td>'+
       '<td data-l="الحالة"><span class="pill ok">نشط</span></td>'+
       '<td data-l="آخر دخول">'+u.last+'</td>'+
-      '<td class="head-cell"><button class="btn ghost small" type="button" data-wa="'+USERS.indexOf(u)+'">'+(u.wa?"تعديل رقم الواتساب":"إضافة رقم واتساب")+'</button></td></tr>';
+      '<td class="head-cell"><button class="btn ghost small" type="button" data-wa="'+USERS.indexOf(u)+'">'+(u.wa?"تعديل رقم الواتساب":"إضافة رقم واتساب")+'</button>'+(u.wa?' <button class="btn wa small" type="button" data-watest="'+USERS.indexOf(u)+'">إرسال تنبيه تجريبي</button>':'')+'</td></tr>';
     }).join("");
     var wbtns=document.querySelectorAll("[data-wa]");
     for(var wi=0;wi<wbtns.length;wi++){ wbtns[wi].addEventListener("click",function(){ openWaDlg(parseInt(this.getAttribute("data-wa"),10)); }); }
+    var tbtns=document.querySelectorAll("[data-watest]");
+    for(var ti=0;ti<tbtns.length;ti++){ tbtns[ti].addEventListener("click",function(){
+      var u=USERS[parseInt(this.getAttribute("data-watest"),10)]; if(!u||!u.wa) return;
+      if(openWaChat(u.wa, WA_MSGS.iqama)){
+        showToast("فُتح واتساب وبداخله تنبيه تجريبي جاهز لرقم «"+u.name+"» — اضغط «إرسال» داخل واتساب وستصل الرسالة فعليًا إلى هذا الرقم.","تم فتح واتساب للإرسال");
+      } else {
+        showToast("رقم واتساب «"+u.name+"» المسجل غير مكتمل — عدّله أولًا ثم أعد المحاولة.");
+      }
+    }); }
+    var wtn=document.getElementById("waTestNum");
+    if(wtn && !wtn.value && currentUser && currentUser.wa) wtn.value=currentUser.wa;
   }
   var userDlg=document.getElementById("userDlg");
   document.getElementById("addUserBtn").addEventListener("click",function(){ if(userDlg.showModal) userDlg.showModal(); });
@@ -1630,6 +1668,51 @@
     showToast(u.wa
       ? "تم حفظ رقم واتساب «"+u.name+"» — ستصله عليه إشعارات التنبيهات"
       : "تم مسح رقم واتساب «"+u.name+"» — لن تصله إشعارات واتساب بعد الآن");
+  });
+
+  /* ---------- Real WhatsApp test — opens wa.me with the alert prefilled ----------
+     A static demo has no server, so it cannot push messages by itself: full
+     automatic sending needs the WhatsApp Business API in the production build.
+     This is the genuine test available now: WhatsApp opens with the real alert
+     text ready, one tap on "Send" inside WhatsApp delivers a real message. */
+  var WA_MSGS={
+    iqama:"🔔 تنبيه من «مسير» — أسواق النخبة للمواد الغذائية:\nإقامة العامل راجيش كومار سينغ (كاشير — فرع حي النرجس) تنتهي بعد 11 يومًا، في 9 ديسمبر 2026. يُرجى بدء إجراءات التجديد الآن لتفادي الغرامات.\n— رسالة اختبار من نموذج «مسير» التجريبي.",
+    health:"🔔 تنبيه من «مسير» — أسواق النخبة للمواد الغذائية:\nالشهادة الصحية للعامل محمد شفيق الإسلام (عامل نظافة — الفرع الرئيسي) منتهية منذ 8 أيام، والتأمين الطبي منتهي أيضًا. التجديد الفوري مطلوب لتفادي مخالفة البلدية وإيقاف العامل عن العمل.\n— رسالة اختبار من نموذج «مسير» التجريبي.",
+    payroll:"🔔 تنبيه من «مسير» — أسواق النخبة للمواد الغذائية:\nمسير رواتب نوفمبر 2026 جاهز للاعتماد: 12 عاملًا بإجمالي صافي 69,880 ر.س شاملًا العمولات المعتمدة. بانتظار اعتماد المالك قبل الرفع إلى «مدد».\n— رسالة اختبار من نموذج «مسير» التجريبي."
+  };
+  function normalizeWa(raw){
+    var d=(raw||"").replace(/\D/g,"");
+    if(!d) return null;
+    if(d.indexOf("00")===0){ d=d.slice(2); }
+    else if(d.charAt(0)==="0"){
+      if(/^01\d{9}$/.test(d)) d="20"+d.slice(1);        /* Egyptian local mobile → +20 */
+      else if(/^05\d{8}$/.test(d)) d="966"+d.slice(1);  /* Saudi local mobile → +966 */
+      else d=d.slice(1);
+    }
+    if(d.length<10||d.length>15) return null;
+    return d;
+  }
+  function openWaChat(rawNum,msg){
+    var d=normalizeWa(rawNum);
+    if(!d) return false;
+    window.open("https://wa.me/"+d+"?text="+encodeURIComponent(msg),"_blank","noopener");
+    return true;
+  }
+  var waTestKind=document.getElementById("waTestKind"),
+      waTestMsg=document.getElementById("waTestMsg"),
+      waTestNum=document.getElementById("waTestNum"),
+      waTestErr=document.getElementById("waTestErr");
+  function syncWaTestMsg(){ if(waTestMsg) waTestMsg.value=WA_MSGS[waTestKind.value]||WA_MSGS.iqama; }
+  if(waTestKind){ waTestKind.addEventListener("change",syncWaTestMsg); syncWaTestMsg(); }
+  document.getElementById("waTestBtn").addEventListener("click",function(){
+    var d=normalizeWa(waTestNum.value);
+    if(!d){
+      waTestErr.textContent="الرقم غير مكتمل أو غير صحيح — اكتبه محليًا (01… لمصر أو 05… للسعودية) أو دوليًا بكود الدولة، مثال: 2010xxxxxxxx أو 9665xxxxxxxx.";
+      waTestErr.classList.add("show"); waTestNum.focus(); return;
+    }
+    waTestErr.classList.remove("show");
+    window.open("https://wa.me/"+d+"?text="+encodeURIComponent(waTestMsg.value),"_blank","noopener");
+    showToast("فُتح واتساب وبداخله رسالة التنبيه جاهزة للرقم "+d+" — اضغط «إرسال» داخل واتساب وستصل الرسالة فعليًا إلى صاحب الرقم. لو الرقم رقمك، افتح واتساب وستجد الرسالة بانتظار إرسالها إلى نفسك.","تم فتح واتساب للإرسال");
   });
 
   function applySession(){
