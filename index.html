@@ -163,6 +163,9 @@
   .btn.danger:hover{background:#9E2B1F;border-color:#9E2B1F}
   .danger-zone{border:1px solid var(--red);background:var(--red-soft);border-radius:12px;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
   .danger-zone p{margin:3px 0 0}
+  .restore-zone{border:1px solid var(--brand);background:var(--brand-soft);border-radius:12px;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .restore-zone p{margin:3px 0 0}
+  .data-state{border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:10px 13px;font-size:13.5px;margin-bottom:12px}
   table{width:100%;border-collapse:collapse;font-size:14px}
   th{text-align:right;font-size:12.5px;color:var(--ink2);font-weight:700;padding:9px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
   td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -353,10 +356,17 @@
   <section class="panel" id="panel-dash">
     <p class="role-note" id="roleNote"></p>
     <div class="kpis">
-      <button type="button" class="kpi" data-kpi="workers" data-go="فتح قائمة العمال ←"><span class="lbl">إجمالي العمال النشطين</span><span class="val num" id="kpiWorkers">12</span><span class="sub">في 3 فروع</span><span class="go">فتح قائمة العمال ←</span></button>
+      <button type="button" class="kpi" data-kpi="workers" data-go="فتح قائمة العمال ←"><span class="lbl">إجمالي العمال النشطين</span><span class="val num" id="kpiWorkers">12</span><span class="sub" id="kpiWorkersSub">في 3 فروع</span><span class="go">فتح قائمة العمال ←</span></button>
       <button type="button" class="kpi" data-kpi="payroll" data-go="فتح مسير الرواتب ←"><span class="lbl">رواتب نوفمبر 2026</span><span class="val num"><span id="kpiPayroll">69,880</span> <small>ر.س</small></span><span class="sub">شاملة العمولات المعتمدة — جاهزة للاعتماد والرفع</span><span class="go">فتح مسير الرواتب ←</span></button>
       <button type="button" class="kpi warn" data-kpi="alerts" data-go="فتح المستندات المنتهية أو المنتهية خلال 30 يوم ←"><span class="lbl">مستندات منتهية أو تنتهي خلال 30 يوم</span><span class="val num" id="kpiExpiring">9</span><span class="sub">إقامات + تأمين طبي + شهادات صحية — لـ 4 عمال</span><span class="go">فتح المستندات المنتهية أو المنتهية خلال 30 يوم ←</span></button>
-      <button type="button" class="kpi danger" data-kpi="fines" data-go="فتح مصادر الغرامات المحتملة ←"><span class="lbl">غرامات محتملة لو تأخرنا</span><span class="val num">23,000 <small>ر.س</small></span><span class="sub">تقدير حسب مدد وحماية الأجور</span><span class="go">فتح مصادر الغرامات المحتملة ←</span></button>
+      <button type="button" class="kpi danger" data-kpi="fines" data-go="فتح مصادر الغرامات المحتملة ←"><span class="lbl">غرامات محتملة لو تأخرنا</span><span class="val num"><span id="kpiFines">23,000</span> <small>ر.س</small></span><span class="sub">تقدير حسب مدد وحماية الأجور</span><span class="go">فتح مصادر الغرامات المحتملة ←</span></button>
+    </div>
+    <div id="zeroBanner" class="note hidden" style="margin:0 0 16px;border-color:var(--brand);background:var(--brand-soft)" role="status">
+      <b>وضع البدء من الصفر مفعّل</b> — لا توجد بيانات حاليًا (0 عامل، 0 عمولة). أضف أول عامل من تبويب «العمال» وابدأ تجربتك ببياناتك، أو استعد البيانات التجريبية في أي وقت.
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn small" type="button" id="zeroAddWorkerBtn">+ إضافة أول عامل</button>
+        <button class="btn ghost small" type="button" id="zeroRestoreBtn">استعادة البيانات التجريبية</button>
+      </div>
     </div>
     <p class="muted" style="margin:-6px 0 16px">اضغط على أي بطاقة لفتح تفاصيلها — وتظهر كل بطاقة للمسؤول عنها حسب صلاحيات دوره فقط.</p>
 
@@ -366,7 +376,7 @@
         <div id="dashAlerts"></div>
         <button class="btn ghost small" type="button" data-goto="alerts">عرض كل التنبيهات ←</button>
       </div>
-      <div>
+      <div id="dashSide">
         <h2 class="sec">توزيع الرواتب حسب الفرع</h2>
         <div class="bar-row"><span>فرع حي النرجس</span><div class="bar"><i style="width:100%"></i></div><span class="num">36,430 ر.س</span></div>
         <div class="bar-row"><span>فرع حي الملز</span><div class="bar"><i style="width:48%"></i></div><span class="num">17,350 ر.س</span></div>
@@ -511,12 +521,20 @@
     </div>
     <div class="note"><b>الصلاحيات مطبقة فعليًا في هذا النموذج:</b> سجّل الخروج من الأعلى وادخل بحساب المحاسب مثلًا، وستختفي تبويبات التنبيهات والمستخدمين وزر اعتماد المسير، وادخل بحساب مشرف الفرع لترى أنه لا يرى إلا عمال فرعه وعمولاته.</div>
     <h2 class="sec">إدارة البيانات</h2>
+    <p class="data-state" id="dataStateNote" role="status">الحالة الحالية: البيانات التجريبية محمّلة.</p>
     <div class="danger-zone">
       <div style="flex:1;min-width:220px">
-        <b>تصفير البيانات التجريبية</b>
-        <p class="muted">يحذف كل ما أُضيف أو عُدّل خلال التجربة — عمال ومستخدمون وعمولات وتعديلات رواتب وأرقام واتساب — ويعيد التطبيق إلى بياناته الأصلية كما كانت عند أول تشغيل.</p>
+        <b>تصفير كامل — بدء من الصفر</b>
+        <p class="muted">يحذف <b>كل البيانات الحالية بما فيها البيانات التجريبية نفسها</b> — كل العمال والعمولات ومسير الرواتب والتنبيهات — فتفتح التطبيق على صفحة فارغة تمامًا (0 عامل) وتضيف بياناتك من الصفر. حسابات المستخدمين وكلمات المرور تبقى كما هي لكي تتمكن من تسجيل الدخول.</p>
       </div>
-      <button class="btn danger" type="button" id="resetDataBtn">تصفير البيانات</button>
+      <button class="btn danger" type="button" id="zeroDataBtn">تصفير كامل — بدء من الصفر</button>
+    </div>
+    <div class="restore-zone">
+      <div style="flex:1;min-width:220px">
+        <b>استعادة البيانات التجريبية</b>
+        <p class="muted">يرجع بالتطبيق إلى النسخة التجريبية الأصلية في أي وقت — 12 عاملًا وعمولاتهم ورواتبهم والمستخدمون وأرقام واتساب التنبيهات كما كانت عند أول تشغيل — ويحذف ما أضفته أثناء تجربة الصفر.</p>
+      </div>
+      <button class="btn" type="button" id="resetDataBtn">استعادة البيانات التجريبية</button>
     </div>
   </section>
 
@@ -547,7 +565,7 @@
   </section>
 
   <div class="note" style="max-width:1180px">
-    <b>هذا نموذج تجريبي (Prototype)</b> ببيانات وهمية بالكامل لغرض تجربة التصميم وتدفق الشاشات. جرّب: سجّل الخروج وادخل بحساب مختلف لتلاحظ اختلاف الصلاحيات، أضف عاملًا جديدًا، افتح ملف أي عامل من زر «الملف» أو «تعديل الراتب»: بحساب المالك أو المحاسب ستجد حقول تعديل الراتب الأساسي والبدلات وزر «حفظ تعديل الراتب» ثابتًا أسفل شاشة الملف، وأي حفظ ينعكس فورًا على المسير ويُسجَّل في سجل رواتب العامل، أما بحساب مديرة الموارد البشرية أو مشرف الفرع فالملف للاطّلاع فقط دون أي حقول تعديل، أضف عمولة بحساب المحاسب ثم اعتمدها بحساب المالك وشاهدها تُضاف إلى صافي الراتب، وولّد ملف الرواتب، وبحساب المالك افتح «المستخدمون والصلاحيات» لتسجيل رقم واتساب تنبيهات لأي مستخدم أو لتصفير البيانات وإعادة النموذج إلى حالته الأصلية. لا تُدخل بيانات حقيقية.
+    <b>هذا نموذج تجريبي (Prototype)</b> ببيانات وهمية بالكامل لغرض تجربة التصميم وتدفق الشاشات. جرّب: سجّل الخروج وادخل بحساب مختلف لتلاحظ اختلاف الصلاحيات، أضف عاملًا جديدًا، افتح ملف أي عامل من زر «الملف» أو «تعديل الراتب»: بحساب المالك أو المحاسب ستجد حقول تعديل الراتب الأساسي والبدلات وزر «حفظ تعديل الراتب» ثابتًا أسفل شاشة الملف، وأي حفظ ينعكس فورًا على المسير ويُسجَّل في سجل رواتب العامل، أما بحساب مديرة الموارد البشرية أو مشرف الفرع فالملف للاطّلاع فقط دون أي حقول تعديل، أضف عمولة بحساب المحاسب ثم اعتمدها بحساب المالك وشاهدها تُضاف إلى صافي الراتب، وولّد ملف الرواتب، وبحساب المالك افتح «المستخدمون والصلاحيات» لتسجيل رقم واتساب تنبيهات لأي مستخدم، أو لتصفير البيانات بالكامل — بما فيها البيانات التجريبية — والبدء من الصفر ثم استعادة النسخة التجريبية في أي وقت من نفس القسم. لا تُدخل بيانات حقيقية.
   </div>
 </div>
 
@@ -635,19 +653,38 @@
   </form>
 </dialog>
 
-<!-- Reset data confirmation dialog (owner only) -->
+<!-- Zero data confirmation dialog (owner only) — wipes even the demo data -->
+<dialog id="zeroDlg" aria-labelledby="zeroDlgTitle">
+  <div class="dlg-in">
+    <h3 id="zeroDlgTitle" style="color:var(--red)">تحذير: تصفير كامل — بدء من الصفر</h3>
+    <p style="margin:6px 0 0">أنت على وشك <b>حذف كل البيانات الحالية، بما فيها البيانات التجريبية الأصلية نفسها</b>:</p>
+    <ul style="margin:8px 0;padding-inline-start:22px;font-size:14px;line-height:1.9">
+      <li>سيُحذف كل العمال — التجريبيون وأي عامل أضفته — وتصبح القائمة فارغة (0 عامل).</li>
+      <li>ستُحذف كل العمولات ومسير الرواتب والتنبيهات المرتبطة بالعمال.</li>
+      <li>ستُحذف كل تعديلات الرواتب وسجلاتها.</li>
+      <li>ستبقى حسابات المستخدمين وكلمات المرور كما هي لكي تتمكن من الدخول والبدء من الصفر.</li>
+    </ul>
+    <p class="muted">يمكنك الرجوع في أي وقت: زر <b>«استعادة البيانات التجريبية»</b> في نفس قسم إدارة البيانات يعيد النسخة التجريبية كاملة. هل أنت متأكد أنك تريد التصفير الكامل؟</p>
+    <div class="dlg-actions">
+      <button class="btn danger" type="button" id="zeroConfirm">نعم، صفّر كل شيء وابدأ من الصفر</button>
+      <button class="btn ghost" type="button" id="zeroCancel">إلغاء</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Restore demo data confirmation dialog (owner only) -->
 <dialog id="resetDlg" aria-labelledby="resetDlgTitle">
   <div class="dlg-in">
-    <h3 id="resetDlgTitle" style="color:var(--red)">تحذير: تصفير كل البيانات</h3>
-    <p style="margin:6px 0 0">أنت على وشك <b>حذف كل الإضافات والتعديلات</b> التي تمت خلال هذه الجلسة التجريبية، وإعادة التطبيق إلى بياناته الأصلية:</p>
+    <h3 id="resetDlgTitle">استعادة البيانات التجريبية</h3>
+    <p style="margin:6px 0 0">أنت على وشك <b>حذف البيانات الحالية</b> — سواء كانت بيانات أضفتها من الصفر أو تعديلات على التجربة — والعودة إلى <b>النسخة التجريبية الأصلية</b>:</p>
     <ul style="margin:8px 0;padding-inline-start:22px;font-size:14px;line-height:1.9">
-      <li>سيُحذف أي عامل أو مستخدم أو عمولة أُضيفت أثناء التجربة.</li>
-      <li>ستعود تعديلات الرواتب وسجلاتها إلى حالتها الأصلية.</li>
-      <li>ستعود أرقام واتساب التنبيهات إلى المسجلة افتراضيًا.</li>
+      <li>سيعود 12 عاملًا تجريبيًا برواتبهم ومستنداتهم وسجلات رواتبهم الأصلية.</li>
+      <li>ستعود العمولات الأصلية وحالات اعتمادها كما كانت.</li>
+      <li>سيُحذف أي عامل أو مستخدم أو عمولة أُضيفت أثناء التجربة، وستعود أرقام واتساب التنبيهات إلى المسجلة افتراضيًا.</li>
     </ul>
-    <p class="muted">هذا الإجراء <b>لا يمكن التراجع عنه</b>. هل أنت متأكد أنك تريد المتابعة؟</p>
+    <p class="muted">هذا الإجراء <b>لا يمكن التراجع عنه</b>. هل أنت متأكد أنك تريد استعادة النسخة التجريبية؟</p>
     <div class="dlg-actions">
-      <button class="btn danger" type="button" id="resetConfirm">نعم، صفّر البيانات</button>
+      <button class="btn" type="button" id="resetConfirm">نعم، استعد البيانات التجريبية</button>
       <button class="btn ghost" type="button" id="resetCancel">إلغاء</button>
     </div>
   </div>
@@ -748,6 +785,9 @@
   syncThemeBtns();
 
   var TODAY = new Date(2026,10,28); // 28 Nov 2026 — demo "today"
+  var isZeroMode = false; // true after a full wipe: even the demo data is gone, working from scratch until demo is restored
+  var dashSideEl = document.getElementById("dashSide");
+  var DASH_SIDE_HTML = dashSideEl ? dashSideEl.innerHTML : "";
 
   var workers = [
     {name:"محمد عبد الرحمن علي", nat:"مصري", job:"مشرف فرع", site:"فرع حي النرجس", iqama:"2417•••••3", iqamaExp:"2027-06-14", insExp:"2027-03-01", healthExp:"2027-05-10", salary:6500, housing:1625, transport:650, iban:"SA44 8000 •••• 2211", hist:[{date:"يوليو 2026", from:5800, to:6500, fromH:1450, toH:1625, fromT:650, toT:650, by:"أحمد المالكي", reason:"ترقية إلى مشرف فرع حي النرجس"},{date:"مارس 2024", from:null, to:5800, fromH:null, toH:1450, fromT:null, toT:650, by:"سارة العتيبي", reason:"الراتب عند التعيين حسب عقد قوى"}]},
@@ -793,7 +833,7 @@
       if(dn<=90) list.push({sev: dn<=30?"crit":"warn", title:"التأمين الطبي لـ "+w.name+" "+(dn<0?"منتهي":"يقترب من الانتهاء"), desc:"بدون تأمين سارٍ لا يمكن تجديد الإقامة • الانتهاء: "+fmtDate(w.insExp), days:dn});
       if(w.healthExp){ var dh=daysUntil(w.healthExp); if(dh<=90) list.push({sev: dh<=30?"crit":"warn", title:"الشهادة الصحية لـ "+w.name+" "+(dh<0?"منتهية":"تقترب من الانتهاء"), desc:"شهادة صحية إلزامية للعاملين في الغذاء — "+w.job+"، "+w.site+" • الانتهاء: "+fmtDate(w.healthExp), days:dh}); }
     });
-    list.push({sev:"info", title:"موعد رفع ملف أجور نوفمبر إلى مدد", desc:"آخر موعد للرفع دون تأخير: 10 ديسمبر 2026 — المسير جاهز وبانتظار الاعتماد", days:12});
+    if(workers.length) list.push({sev:"info", title:"موعد رفع ملف أجور نوفمبر إلى مدد", desc:"آخر موعد للرفع دون تأخير: 10 ديسمبر 2026 — المسير جاهز وبانتظار الاعتماد", days:12});
     list.sort(function(a,b){return a.days-b.days;});
     return list;
   }
@@ -833,7 +873,7 @@
     for(var fi=0;fi<fbtns.length;fi++){ fbtns[fi].addEventListener("click",function(){ alertsFilter=this.getAttribute("data-afilter"); renderAlerts(); }); }
     var shown=filterAlerts(list,alertsFilter);
     var html=shown.map(alertHTML).join("");
-    if(alertsFilter==="fines"){
+    if(alertsFilter==="fines" && !isZeroMode){
       html='<div class="note" style="margin:0 0 12px"><b>تقدير الغرامات المحتملة: <span class="num">23,000</span> ر.س</b> — مصدرها التنبيهات الحرجة بالأسفل (مستندات منتهية أو على وشك الانتهاء) بالإضافة إلى غرامة تأخير رفع ملف الأجور إلى مدد، حسب تقديرات مدد وحماية الأجور المعروضة للتجربة.</div>'+html;
     }
     document.getElementById("allAlerts").innerHTML=shown.length?html:'<p class="muted">لا توجد تنبيهات ضمن هذا الفلتر.</p>';
@@ -868,9 +908,14 @@
       '<td data-l="الحالة">'+statusPill(w)+'</td>'+
       '<td class="head-cell"><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn ghost small" type="button" data-view="'+workers.indexOf(w)+'">الملف</button>'+(can("editSalary")?'<button class="btn small" type="button" data-edit="'+workers.indexOf(w)+'">تعديل الراتب</button>':'')+'</div></td></tr>';
     }).join("");
-    document.getElementById("workersEmpty").style.display=rows.length?"none":"block";
+    var wEmpty=document.getElementById("workersEmpty");
+    wEmpty.style.display=rows.length?"none":"block";
+    if(!rows.length) wEmpty.textContent = workers.length===0
+      ? "لا يوجد أي عامل بعد — أنت في وضع البدء من الصفر. اضغط «+ إضافة عامل» لإضافة أول عامل، أو استعد البيانات التجريبية من «المستخدمون والصلاحيات ← إدارة البيانات» (للمالك فقط)."
+      : "لا توجد نتائج مطابقة للبحث.";
     document.getElementById("workersCnt").textContent=workers.length;
     document.getElementById("kpiWorkers").textContent=workers.length;
+    if(typeof updateDataStateUI==="function") updateDataStateUI();
     var btns=tbody.querySelectorAll("[data-view]");
     for(var i=0;i<btns.length;i++){ btns[i].addEventListener("click",function(){ openProfile(parseInt(this.getAttribute("data-view"),10),false); }); }
     var ebtns=tbody.querySelectorAll("[data-edit]");
@@ -1040,7 +1085,9 @@
     var kpiPay=document.getElementById("kpiPayroll");
     if(kpiPay) kpiPay.textContent=fmtNum(allTotal);
     document.getElementById("payCount").textContent=rows.length;
-    var checks=[
+    var checks = workers.length===0
+      ? [{ok:false, t:"لا يوجد عمال في المسير بعد — أضف عاملًا أولًا من تبويب «العمال» أو استعد البيانات التجريبية من إدارة البيانات"}]
+      : [
       {ok:true, t:"كل العمال لديهم IBAN موثق في البنك"},
       {ok:true, t:"لا توجد رواتب أقل من الحد الأدنى المعتمد للمنشأة"},
       {ok: workers.every(function(w){return daysUntil(w.iqamaExp)>0;}), t:"التحقق من سريان إقامات جميع العمال في المسير"},
@@ -1356,7 +1403,9 @@
     document.getElementById("addCommBtn").style.display=can("addCommission")?"":"none";
     document.getElementById("addUserBtn").style.display=can("manageUsers")?"":"none";
     document.getElementById("resetDataBtn").style.display=can("resetData")?"":"none";
+    var zb=document.getElementById("zeroDataBtn"); if(zb) zb.style.display=can("resetData")?"":"none";
     renderWorkers(); renderPayroll(); renderCommissions(); renderUsers();
+    if(typeof updateDataStateUI==="function") updateDataStateUI();
     updateKpiCards();
     var home={owner:"dash", manager:"workers", accountant:"payroll", supervisor:"commissions"}[currentUser.role];
     showTab(home);
@@ -1420,12 +1469,85 @@
     toastTimer=setTimeout(function(){ t.classList.remove("show"); },3600);
   }
 
-  /* ---------- Reset all demo data (owner only, with warning confirmation) ---------- */
+  /* ---------- Data state: full wipe to zero + restore demo (owner only) ---------- */
   var INITIAL_DATA=JSON.parse(JSON.stringify({workers:workers, commissions:commissions, overtime:overtime, deduct:deduct, users:USERS}));
+  function updateDataStateUI(){
+    var note=document.getElementById("dataStateNote");
+    if(note){
+      if(isZeroMode && workers.length===0){
+        note.innerHTML="<b>الحالة الحالية: وضع الصفر</b> — لا توجد أي بيانات (0 عامل، 0 عمولة). أضف بياناتك من الصفر، أو استعد البيانات التجريبية بالزر بالأسفل.";
+      } else if(isZeroMode){
+        note.innerHTML="<b>الحالة الحالية: بدء من الصفر — بياناتك الخاصة</b> — <span class=\"num\">"+workers.length+"</span> عامل و <span class=\"num\">"+commissions.length+"</span> عمولة أضفتها بنفسك، والبيانات التجريبية غير محمّلة. يمكنك استعادتها بالزر بالأسفل (سيحذف بياناتك الحالية).";
+      } else {
+        note.innerHTML="<b>الحالة الحالية: البيانات التجريبية محمّلة</b> — <span class=\"num\">"+workers.length+"</span> عامل و <span class=\"num\">"+commissions.length+"</span> عمولة. يمكنك تصفيرها بالكامل — بما فيها التجريبية — للبدء من الصفر، واستعادتها في أي وقت.";
+      }
+    }
+    var banner=document.getElementById("zeroBanner");
+    if(banner) banner.classList.toggle("hidden", !(isZeroMode && workers.length===0));
+    var finesEl=document.getElementById("kpiFines");
+    if(finesEl) finesEl.textContent=isZeroMode ? "0" : "23,000";
+    var wSub=document.getElementById("kpiWorkersSub");
+    if(wSub) wSub.textContent=isZeroMode ? (workers.length===0 ? "لا يوجد عمال بعد — وضع الصفر" : "بياناتك الخاصة من الصفر") : "في 3 فروع";
+    var zrb=document.getElementById("zeroRestoreBtn");
+    if(zrb) zrb.style.display=can("resetData") ? "" : "none";
+    var zaw=document.getElementById("zeroAddWorkerBtn");
+    if(zaw) zaw.style.display=can("addWorker") ? "" : "none";
+    var side=document.getElementById("dashSide");
+    if(side){
+      if(isZeroMode){
+        if(!side.getAttribute("data-zero")){
+          side.setAttribute("data-zero","1");
+          side.innerHTML='<h2 class="sec">توزيع الرواتب حسب الفرع</h2><p class="muted">لا توجد بيانات توزيع بعد — هذه الأرقام كانت خاصة بالبيانات التجريبية. أضف عمالًا ورواتبهم وستُبنى تجربتك من بياناتك.</p><h2 class="sec">حالة الامتثال</h2><p class="muted">لا توجد بيانات امتثال بعد في وضع البدء من الصفر.</p>';
+        }
+      } else if(side.getAttribute("data-zero")){
+        side.removeAttribute("data-zero");
+        side.innerHTML=DASH_SIDE_HTML;
+      }
+    }
+  }
+  function clearFiltersAndRender(){
+    closeProfile();
+    alertsFilter="all";
+    document.getElementById("wSearch").value="";
+    document.getElementById("wSite").value="";
+    document.getElementById("wStatus").value="";
+    document.getElementById("paySite").value="";
+    renderWorkers(); renderAlerts(); renderPayroll(); renderCommissions(); renderUsers();
+    updateDataStateUI();
+  }
+  function openRestoreDlg(){
+    if(!can("resetData")){ showToast("استعادة البيانات التجريبية صلاحية المالك فقط"); return; }
+    var rd=document.getElementById("resetDlg");
+    if(rd && rd.showModal) rd.showModal();
+  }
+  /* Full wipe — deletes even the demo data, start from zero */
+  var zeroDlg=document.getElementById("zeroDlg");
+  document.getElementById("zeroDataBtn").addEventListener("click",function(){
+    if(!can("resetData")){ showToast("التصفير الكامل صلاحية المالك فقط"); return; }
+    if(zeroDlg.showModal) zeroDlg.showModal();
+  });
+  document.getElementById("zeroCancel").addEventListener("click",function(){ zeroDlg.close(); });
+  document.getElementById("zeroConfirm").addEventListener("click",function(){
+    workers=[];
+    commissions=[];
+    overtime={};
+    deduct={};
+    isZeroMode=true;
+    zeroDlg.close();
+    clearFiltersAndRender();
+    showTab("dash");
+    showToast("تم تصفير كل البيانات — بما فيها التجريبية. الآن تبدأ من الصفر: أضف أول عامل من تبويب «العمال»");
+  });
+  /* Restore the original demo data at any time */
   var resetDlg=document.getElementById("resetDlg");
-  document.getElementById("resetDataBtn").addEventListener("click",function(){
-    if(!can("resetData")){ showToast("تصفير البيانات صلاحية المالك فقط"); return; }
-    if(resetDlg.showModal) resetDlg.showModal();
+  document.getElementById("resetDataBtn").addEventListener("click",openRestoreDlg);
+  var zRestoreBtn=document.getElementById("zeroRestoreBtn");
+  if(zRestoreBtn) zRestoreBtn.addEventListener("click",openRestoreDlg);
+  var zAddBtn=document.getElementById("zeroAddWorkerBtn");
+  if(zAddBtn) zAddBtn.addEventListener("click",function(){
+    showTab("workers");
+    var b=document.getElementById("addWorkerBtn");
+    if(b && can("addWorker")) b.click();
   });
   document.getElementById("resetCancel").addEventListener("click",function(){ resetDlg.close(); });
   document.getElementById("resetConfirm").addEventListener("click",function(){
@@ -1434,19 +1556,14 @@
     overtime=JSON.parse(JSON.stringify(INITIAL_DATA.overtime));
     deduct=JSON.parse(JSON.stringify(INITIAL_DATA.deduct));
     USERS=JSON.parse(JSON.stringify(INITIAL_DATA.users));
+    isZeroMode=false;
     if(currentUser){ USERS.forEach(function(x){ if(x.email===currentUser.email) currentUser=x; }); }
     resetDlg.close();
-    closeProfile();
-    alertsFilter="all";
-    document.getElementById("wSearch").value="";
-    document.getElementById("wSite").value="";
-    document.getElementById("wStatus").value="";
-    document.getElementById("paySite").value="";
-    renderWorkers(); renderAlerts(); renderPayroll(); renderCommissions(); renderUsers();
-    showToast("تم تصفير البيانات — عاد التطبيق إلى بياناته التجريبية الأصلية");
+    clearFiltersAndRender();
+    showToast("تمت استعادة البيانات التجريبية — عاد التطبيق إلى نسخته التجريبية الأصلية (12 عاملًا)");
   });
 
-  renderWorkers(); renderAlerts(); renderPayroll();
+  renderWorkers(); renderAlerts(); renderPayroll(); updateDataStateUI();
 })();
 </script>
 </body>
