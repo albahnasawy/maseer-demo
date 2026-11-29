@@ -41,6 +41,7 @@
     }
   }
   *{box-sizing:border-box}
+  input,select,textarea{max-width:100%}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro",system-ui,sans-serif;font-size:15px;line-height:1.65}
   h1,h2,h3,.brand h1,.login-title,.prof-head h3,.dlg-in h3{font-family:"Readex Pro",system-ui,sans-serif;font-weight:600}
@@ -60,7 +61,7 @@
   @media(max-width:560px){.lockup-h{height:40px}}
   .brandbar{height:6px;background:linear-gradient(to left,var(--brand) 0 45%,var(--navy) 45% 80%,var(--gold) 80% 85%,var(--mint) 85%)}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 64px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px calc(120px + env(safe-area-inset-bottom))}
 
   /* ===== Top bar ===== */
   /* Theme-aware header: light surface + primary lockup in light mode,
@@ -108,8 +109,8 @@
     .tabs button[aria-selected="true"]{border-bottom-color:var(--line)}}
 
   /* ===== KPI cards ===== */
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
-  @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+  @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .kpi{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--surface)}
   .kpi .lbl{font-size:12.5px;color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:6px}
   .kpi .val{font-size:27px;font-weight:700;margin-top:2px;line-height:1.25}
@@ -129,8 +130,8 @@
   h2.sec{font-size:17px;margin:22px 0 10px;font-weight:700}
   h2.sec:first-child{margin-top:0}
   .muted{color:var(--ink2);font-size:13.5px}
-  .grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}
-  @media(max-width:860px){.grid2{grid-template-columns:1fr}}
+  .grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+  @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 
   /* ===== Alerts ===== */
   .alert{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px;background:var(--surface)}
@@ -152,7 +153,7 @@
 
   /* ===== Table / worker cards ===== */
   .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-  .toolbar input[type="search"],.toolbar select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px;font-family:inherit;font-size:14px}
+  .toolbar input[type="search"],.toolbar select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px;font-family:inherit;font-size:16px;max-width:100%;min-width:0}
   .toolbar input[type="search"]{flex:1;min-width:170px}
   .btn{border:1px solid var(--brand);background:var(--brand);color:#fff;font-weight:700;font-size:14px;border-radius:10px;padding:8px 18px}
   .btn:hover{background:var(--brand2)}
@@ -191,9 +192,9 @@
 
   /* ===== Payroll ===== */
   .pay-head{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
-  .field{display:flex;flex-direction:column;gap:4px}
+  .field{display:flex;flex-direction:column;gap:4px;min-width:0}
   .field label{font-size:12.5px;font-weight:700;color:var(--ink2)}
-  .field input,.field select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px;font-family:inherit;font-size:14.5px;min-width:0}
+  .field input,.field select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px;font-family:inherit;font-size:16px;min-width:0;width:100%;max-width:100%}
   .pay-total{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
   .pay-total .box{flex:1;min-width:150px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface2)}
   .pay-total .box .t{font-size:12px;color:var(--ink2);font-weight:600}
@@ -207,8 +208,9 @@
   dialog::backdrop{background:rgba(8,20,16,.5)}
   .dlg-in{padding:20px}
   .dlg-in h3{margin:0 0 4px;font-size:17px}
-  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-  @media(max-width:520px){.form-grid{grid-template-columns:1fr}}
+  .form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+  .form-grid>*{min-width:0}
+  @media(max-width:520px){.form-grid{grid-template-columns:minmax(0,1fr)}}
   .dlg-actions{display:flex;gap:8px;justify-content:flex-start;margin-top:18px;flex-wrap:wrap}
 
   /* ===== Bars ===== */
@@ -219,15 +221,23 @@
 
   .note{border:1px dashed var(--amber);background:var(--amber-soft);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:18px}
   /* ===== WhatsApp real test ===== */
-  .wa-test{border:1px solid var(--brand);background:var(--brand-soft);border-radius:12px;padding:16px}
-  .wa-test textarea{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:14px;line-height:1.7;min-height:104px;resize:vertical;width:100%}
+  .wa-test{border:1px solid var(--brand);background:var(--brand-soft);border-radius:12px;padding:16px;min-width:0}
+  .wa-test p,.wa-test .muted,.wa-test label{overflow-wrap:break-word}
+  .wa-test .field{min-width:0}
+  .wa-test textarea{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:16px;line-height:1.7;min-height:150px;resize:vertical;width:100%;min-width:0;max-width:100%}
   .btn.wa{background:#128C4B;border-color:#128C4B;color:#fff}
   .btn.wa:hover{background:#0E7A3F;border-color:#0E7A3F}
+  .btn.mail{background:var(--gold);border-color:var(--gold);color:#0B2B3A}
+  .btn.mail:hover{background:#B08D1E;border-color:#B08D1E;color:#0B2B3A}
+  /* Notification channel picker (per user) */
+  .chan-opts{display:flex;flex-direction:column;gap:8px}
+  .chan-opt{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;cursor:pointer;background:var(--surface)}
+  .chan-opt input[type="radio"]{min-height:0;width:18px;height:18px;flex:none;accent-color:var(--brand);margin:0}
   .wa-err{display:none;background:var(--red-soft);color:var(--red);border:1px solid var(--red);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;margin-top:10px}
   .wa-err.show{display:block}
   /* ===== Subscription plans ===== */
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  @media(max-width:860px){.plans{grid-template-columns:1fr}}
+  .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
   .plan{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:7px}
   .plan.current{border-color:var(--brand);background:var(--brand-soft)}
   .plan .pname{font-weight:700;font-size:16px}
@@ -237,7 +247,7 @@
   .plan .btn{margin-top:auto}
   .plan .btn[disabled]{opacity:.6;cursor:default}
   /* ===== Floating notification (toast) — branded card ===== */
-  .toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(50%) translateY(26px);opacity:0;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 48px -14px rgba(11,43,58,.38),0 3px 10px rgba(11,43,58,.14);z-index:95;width:min(440px,92vw);overflow:hidden;transition:transform .42s cubic-bezier(.21,1.02,.55,1.01),opacity .3s ease}
+  .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));inset-inline-start:50%;transform:translateX(50%) translateY(26px);opacity:0;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 48px -14px rgba(11,43,58,.38),0 3px 10px rgba(11,43,58,.14);z-index:95;width:min(440px,92vw);overflow:hidden;transition:transform .42s cubic-bezier(.21,1.02,.55,1.01),opacity .3s ease}
   .toast.show{transform:translateX(50%) translateY(0);opacity:1}
   .toast::before{content:"";position:absolute;top:0;right:0;left:0;height:4px;background:linear-gradient(to left,var(--brand) 0 55%,var(--navy) 55% 84%,var(--gold) 84% 100%)}
   .toast-in{display:flex;gap:12px;align-items:flex-start;padding:17px 16px 13px}
@@ -268,8 +278,8 @@
   .login-card form{margin-top:14px;display:flex;flex-direction:column;gap:12px}
   .login-err{display:none;background:var(--red-soft);color:var(--red);border:1px solid var(--red);border-radius:10px;padding:9px 13px;font-size:13.5px;font-weight:600}
   .login-err.show{display:block}
-  .acct-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-  @media(max-width:480px){.acct-picks{grid-template-columns:1fr}}
+  .acct-picks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}
+  @media(max-width:480px){.acct-picks{grid-template-columns:minmax(0,1fr)}}
   .acct-pick{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 12px;text-align:right;color:var(--ink);font-family:inherit}
   .acct-pick:hover{border-color:var(--brand);background:var(--brand-soft)}
   .acct-pick b{display:block;font-size:13.5px}
@@ -294,8 +304,8 @@
   .prof-head .avatar{width:54px;height:54px;font-size:21px}
   .prof-head h3{margin:0;font-size:18.5px;line-height:1.35}
   .prof-head p{margin:0;font-size:12.5px;color:var(--ink2)}
-  .kv{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px;margin-top:8px}
-  @media(max-width:520px){.kv{grid-template-columns:1fr}}
+  .kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 22px;margin-top:8px}
+  @media(max-width:520px){.kv{grid-template-columns:minmax(0,1fr)}}
   .kv .row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px dashed var(--line);padding:7px 0;font-size:14px}
   .kv .k{color:var(--ink2);font-weight:600;font-size:13px;white-space:nowrap}
   .hist-item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13.5px;background:var(--surface)}
@@ -448,7 +458,7 @@
   <!-- ============ ALERTS ============ -->
   <section class="panel hidden" id="panel-alerts">
     <h2 class="sec">تنبيهات الانتهاء والامتثال</h2>
-    <p class="muted">النظام يرسل تنبيهات تلقائية قبل الانتهاء بـ 90 و60 و30 يومًا على الجوال والبريد وواتساب المسؤول. الشهادة الصحية إلزامية لكل من يتعامل مع الغذاء، وانتهاؤها يعرّض الفرع لمخالفة بلدية. ولتجربة إرسال واتساب حقيقية الآن — رسالة فعلية تصل إلى رقمك — افتح تبويب «المستخدمون والصلاحيات» (للمالك) واستخدم قسم «اختبار واتساب حقيقي».</p>
+    <p class="muted">النظام يرسل تنبيهات تلقائية قبل الانتهاء بـ 90 و60 و30 يومًا إلى كل مسؤول عبر قناة الإشعارات التي اختارها لنفسه: واتساب فقط، أو بريد إلكتروني فقط، أو القناتان معًا — وتُضبط قناة كل مستخدم من «إعدادات الإشعارات» في تبويب «المستخدمون والصلاحيات» (للمالك). الشهادة الصحية إلزامية لكل من يتعامل مع الغذاء، وانتهاؤها يعرّض الفرع لمخالفة بلدية. ولتجربة إرسال حقيقي الآن — واتساب أو بريد يصل إليك فعلًا — افتح تبويب «المستخدمون والصلاحيات» (للمالك) واستخدم قسم «اختبار التنبيهات الحقيقي».</p>
     <div class="afilters" id="alertFilters" role="group" aria-label="تصفية التنبيهات"></div>
     <p class="muted" id="alertsFilterNote" style="margin-top:8px" role="status"></p>
     <div id="allAlerts" style="margin-top:10px"></div>
@@ -597,22 +607,31 @@
   <!-- ============ USERS & PERMISSIONS ============ -->
   <section class="panel hidden" id="panel-users">
     <h2 class="sec">المستخدمون والصلاحيات</h2>
-    <p class="muted">كل مستخدم له حساب دخول خاص به وكلمة مرور، ودور واحد يحدد ما يراه وما يستطيع تعديله أو اعتماده. ولكل مستخدم رقم واتساب اختياري: إذا سُجّل، تُرسل إليه إشعارات واتساب بالتنبيهات التي تخصه (انتهاء الإقامات والمستندات، ومواعيد مسير الرواتب). هذه الشاشة لا تظهر إلا للمالك.</p>
+    <p class="muted">كل مستخدم له حساب دخول خاص به وكلمة مرور، ودور واحد يحدد ما يراه وما يستطيع تعديله أو اعتماده. ولكل مستخدم قناة إشعارات يختارها من زر «إعدادات الإشعارات»: واتساب فقط (على رقم واتسابه المسجل)، أو البريد الإلكتروني فقط (على بريد دخوله)، أو القناتان معًا — فتصله التنبيهات التي تخصه (انتهاء الإقامات والمستندات، ومواعيد مسير الرواتب) عبر قناته المختارة فقط. هذه الشاشة لا تظهر إلا للمالك.</p>
     <div class="sec-actions">
       <button class="btn" type="button" id="addUserBtn">+ إضافة مستخدم</button>
     </div>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>المستخدم</th><th>البريد الإلكتروني</th><th>الدور</th><th>واتساب التنبيهات</th><th>الحالة</th><th>آخر دخول</th><th></th></tr></thead>
+        <thead><tr><th>المستخدم</th><th>البريد الإلكتروني</th><th>الدور</th><th>قناة الإشعارات</th><th>الحالة</th><th>آخر دخول</th><th></th></tr></thead>
         <tbody id="usersBody"></tbody>
       </table>
     </div>
-    <h2 class="sec">اختبار واتساب حقيقي — أرسل تنبيهًا تجريبيًا إلى رقمك الآن</h2>
+    <h2 class="sec">اختبار التنبيهات الحقيقي — واتساب وبريد إلكتروني</h2>
     <div class="wa-test">
-      <p style="margin:0">هل تريد التأكد أن الإشعارات تصل فعلًا؟ اكتب رقمك — مصريًا أو سعوديًا أو أي رقم عليه واتساب — واختر تنبيهًا، ثم اضغط زر الإرسال: سيفتح واتساب عندك (التطبيق على الجوال أو واتساب ويب) والرسالة مكتوبة وجاهزة فيه، اضغط «إرسال» داخل واتساب وستصل رسالة واتساب حقيقية إلى الرقم الذي كتبته فعلًا. جرّب برقمك الشخصي لترى الرسالة تصلك بنفسك.</p>
+      <p style="margin:0">جرّب بنفسك: اختر قناة الإرسال — واتساب فقط، أو بريد فقط، أو القناتين معًا — واكتب الرقم و/أو البريد واختر تنبيهًا، ثم اضغط زر الإرسال. سيفتح واتساب و/أو تطبيق البريد عندك والرسالة جاهزة فيهما؛ اضغط «إرسال» وستصل رسالة حقيقية فعلًا.</p>
       <div class="form-grid">
         <div class="field"><label for="waTestNum">رقم الواتساب للتجربة</label><input id="waTestNum" type="tel" dir="ltr" style="text-align:left" placeholder="01xxxxxxxxx أو 05xxxxxxxx أو +20… / +966…" autocomplete="tel">
-          <span class="muted" style="font-size:12px">يُقبل الرقم المحلي (مصري يبدأ بـ 01، سعودي يبدأ بـ 05) أو الرقم الدولي بكود الدولة — وسيحوّله التطبيق تلقائيًا إلى صيغة واتساب الدولية.</span></div>
+          <span class="muted" style="font-size:12px">محلي (01 لمصر، 05 للسعودية) أو دولي بكود الدولة — يُحوَّل تلقائيًا إلى صيغة واتساب.</span></div>
+        <div class="field"><label for="ntTestEmail">البريد الإلكتروني للتجربة</label><input id="ntTestEmail" type="email" dir="ltr" style="text-align:left" placeholder="you@example.com" autocomplete="email">
+          <span class="muted" style="font-size:12px">سيفتح تطبيق البريد عندك والرسالة جاهزة فيه.</span></div>
+        <div class="field"><label for="ntChannel">قناة إرسال التنبيه التجريبي</label>
+          <select id="ntChannel">
+            <option value="wa">واتساب فقط</option>
+            <option value="email">البريد الإلكتروني فقط</option>
+            <option value="both">واتساب والبريد الإلكتروني معًا</option>
+          </select>
+          <span class="muted" style="font-size:12px">نفس الاختيار الذي يضبطه كل مستخدم لنفسه في «إعدادات الإشعارات».</span></div>
         <div class="field"><label for="waTestKind">التنبيه التجريبي</label>
           <select id="waTestKind">
             <option value="iqama">انتهاء إقامة قريب — راجيش كومار سينغ</option>
@@ -625,7 +644,7 @@
       <div class="dlg-actions" style="margin-top:14px">
         <button class="btn wa" type="button" id="waTestBtn">إرسال تنبيه تجريبي عبر واتساب</button>
       </div>
-      <p class="muted" style="margin:12px 0 0"><b>بصراحة — ما الفرق بين هذا الزر والإرسال التلقائي؟</b> الإرسال التلقائي الكامل، أي رسائل تصل إلى المسؤولين من تلقاء نفسها دون أن يفتح أحد واتساب ويضغط «إرسال»، يحتاج ربط <b>WhatsApp Business API</b> الرسمي وخادمًا يعمل في الخلفية — وهذا جزء من النسخة الفعلية من «مسير»، لا من هذا النموذج التجريبي الثابت. أما زر الاختبار بالأعلى فهو الطريقة الحقيقية للتجربة الآن: يفتح واتساب فعليًا برسالة التنبيه جاهزة، وبضغطة «إرسال» واحدة منك تصل الرسالة حقيقةً إلى الرقم — بنفس النص الذي سترسله النسخة الفعلية تلقائيًا. وتستطيع أيضًا إرسال تنبيه تجريبي مباشرة إلى الرقم المسجل لأي مستخدم من زر «إرسال تنبيه تجريبي» بجوار اسمه في الجدول بالأعلى.</p>
+      <p class="muted" style="margin:12px 0 0"><b>ملحوظة:</b> الإرسال التلقائي الكامل — رسائل تصل من تلقاء نفسها دون فتح واتساب أو البريد — يحتاج WhatsApp Business API وخدمة بريد (SMTP) وخادمًا، وهو جزء من النسخة الفعلية. الاختبار هنا حقيقي لكن يدوي: واتساب عبر wa.me والبريد عبر تطبيق البريد عندك، وبنفس النص الذي سترسله النسخة الفعلية تلقائيًا. وتوجد أيضًا أزرار «اختبار واتساب» و«اختبار بريد» بجوار كل مستخدم في الجدول بالأعلى، حسب قناته المختارة.</p>
     </div>
     <h2 class="sec">مصفوفة الصلاحيات حسب الدور</h2>
     <div class="tbl-wrap">
@@ -695,7 +714,7 @@
   </section>
 
   <div class="note" style="max-width:1180px">
-    <b>هذا نموذج تجريبي (Prototype)</b> ببيانات وهمية بالكامل لغرض تجربة التصميم وتدفق الشاشات. جرّب: سجّل الخروج وادخل بحساب مختلف لتلاحظ اختلاف الصلاحيات، أضف عاملًا جديدًا، افتح ملف أي عامل من زر «الملف» أو «تعديل الراتب»: بحساب المالك أو المحاسب ستجد حقول تعديل الراتب الأساسي والبدلات وزر «حفظ تعديل الراتب» ثابتًا أسفل شاشة الملف، وأي حفظ ينعكس فورًا على المسير ويُسجَّل في سجل رواتب العامل، أما بحساب مديرة الموارد البشرية أو مشرف الفرع فالملف للاطّلاع فقط دون أي حقول تعديل، أضف عمولة بحساب المحاسب ثم اعتمدها بحساب المالك وشاهدها تُضاف إلى صافي الراتب، وولّد ملف الرواتب، وبحساب المالك افتح «المستخدمون والصلاحيات» لتسجيل رقم واتساب تنبيهات لأي مستخدم ولتجربة إرسال واتساب حقيقي إلى رقمك — مصري أو سعودي أو غيره — من قسم «اختبار واتساب حقيقي» في نفس الشاشة (يفتح واتساب برسالة التنبيه جاهزة عبر wa.me؛ والإرسال التلقائي الكامل يحتاج WhatsApp Business API في النسخة الفعلية)، أو لتصفير البيانات بالكامل — بما فيها البيانات التجريبية — والبدء من الصفر ثم استعادة النسخة التجريبية في أي وقت من نفس القسم، وافتح «بيانات المنشأة» (للمالك ومدير الموارد البشرية) لتعديل بيانات الشركة وإضافة فرع أو مخزن جديد وربط العمال به، وتسجيل السيارات وإسنادها إلى مواقعها وسائقيها، وافتح «الاشتراك والفواتير» (للمالك والمحاسب) لترى كيف يُحسب الاشتراك الشهري بعدد العمال الحالي وسعر العامل وحد الباقة، وجرّب ترقية الباقة بحساب المالك وملاحظة توقف إضافة العمال عند بلوغ حد الباقة الحالية. لا تُدخل بيانات حقيقية.
+    <b>هذا نموذج تجريبي (Prototype)</b> ببيانات وهمية بالكامل لغرض تجربة التصميم وتدفق الشاشات. جرّب: سجّل الخروج وادخل بحساب مختلف لتلاحظ اختلاف الصلاحيات، أضف عاملًا جديدًا، افتح ملف أي عامل من زر «الملف» أو «تعديل الراتب»: بحساب المالك أو المحاسب ستجد حقول تعديل الراتب الأساسي والبدلات وزر «حفظ تعديل الراتب» ثابتًا أسفل شاشة الملف، وأي حفظ ينعكس فورًا على المسير ويُسجَّل في سجل رواتب العامل، أما بحساب مديرة الموارد البشرية أو مشرف الفرع فالملف للاطّلاع فقط دون أي حقول تعديل، أضف عمولة بحساب المحاسب ثم اعتمدها بحساب المالك وشاهدها تُضاف إلى صافي الراتب، وولّد ملف الرواتب، وبحساب المالك افتح «المستخدمون والصلاحيات» لضبط قناة إشعارات كل مستخدم (واتساب فقط، أو بريد إلكتروني فقط، أو القناتان معًا) ورقم واتسابه من «إعدادات الإشعارات»، ولتجربة إرسال تنبيه حقيقي إلى رقمك أو بريدك من قسم «اختبار التنبيهات الحقيقي» في نفس الشاشة (واتساب برسالة التنبيه جاهزة عبر wa.me، والبريد برسالة جاهزة في تطبيق البريد عندك؛ والإرسال التلقائي الكامل يحتاج WhatsApp Business API وخدمة بريد في النسخة الفعلية)، أو لتصفير البيانات بالكامل — بما فيها البيانات التجريبية — والبدء من الصفر ثم استعادة النسخة التجريبية في أي وقت من نفس القسم، وافتح «بيانات المنشأة» (للمالك ومدير الموارد البشرية) لتعديل بيانات الشركة وإضافة فرع أو مخزن جديد وربط العمال به، وتسجيل السيارات وإسنادها إلى مواقعها وسائقيها، وافتح «الاشتراك والفواتير» (للمالك والمحاسب) لترى كيف يُحسب الاشتراك الشهري بعدد العمال الحالي وسعر العامل وحد الباقة، وجرّب ترقية الباقة بحساب المالك وملاحظة توقف إضافة العمال عند بلوغ حد الباقة الحالية. لا تُدخل بيانات حقيقية.
   </div>
 </div>
 
@@ -759,8 +778,10 @@
         <select id="uRole"><option value="owner">المالك — صلاحيات كاملة</option><option value="manager">مدير الموارد البشرية</option><option value="accountant" selected>المحاسب</option><option value="supervisor">مشرف فرع</option></select></div>
       <div class="field"><label for="uJob">المسمى الوظيفي</label><input id="uJob" placeholder="مثال: محاسب رواتب"></div>
       <div class="field"><label for="uWa">رقم واتساب التنبيهات (اختياري)</label><input id="uWa" type="tel" dir="ltr" style="text-align:left" placeholder="+966 5x xxx xxxx" autocomplete="tel"></div>
+      <div class="field"><label for="uNotify">قناة إشعارات التنبيهات</label>
+        <select id="uNotify"><option value="wa">واتساب فقط</option><option value="email">البريد الإلكتروني فقط</option><option value="both" selected>واتساب والبريد الإلكتروني معًا</option></select></div>
     </div>
-    <p class="muted" style="margin-top:10px">إذا أُدخل رقم واتساب، تُرسل إلى هذا الرقم إشعارات التنبيهات الخاصة بالمستخدم (انتهاء المستندات ومواعيد الرواتب).</p>
+    <p class="muted" style="margin-top:10px">تصل إشعارات التنبيهات الخاصة بالمستخدم (انتهاء المستندات ومواعيد الرواتب) عبر القناة المختارة: رقم الواتساب إن اخترت الواتساب، وبريد الدخول بالأعلى إن اخترت البريد، أو القناتان معًا.</p>
     <div class="dlg-actions">
       <button class="btn" type="submit">إنشاء الحساب</button>
       <button class="btn ghost" type="button" id="userCancel">إلغاء</button>
@@ -768,16 +789,24 @@
   </form>
 </dialog>
 
-<!-- WhatsApp notifications number dialog -->
+<!-- Notification settings per user: WhatsApp number + alert channel -->
 <dialog id="waDlg" aria-labelledby="waDlgTitle">
   <form method="dialog" class="dlg-in" id="waForm">
-    <h3 id="waDlgTitle">رقم واتساب التنبيهات</h3>
-    <p class="muted">المستخدم: <b id="waUserName">—</b>. سيُرسل إلى هذا الرقم إشعار واتساب عند صدور تنبيهات تخص هذا المستخدم (انتهاء الإقامات والمستندات، ومواعيد مسير الرواتب). اترك الحقل فارغًا لإيقاف إشعارات الواتساب عنه.</p>
+    <h3 id="waDlgTitle">إعدادات إشعارات التنبيهات</h3>
+    <p class="muted">المستخدم: <b id="waUserName">—</b>. اختر قناة إشعارات التنبيهات لهذا المستخدم — واتساب فقط، أو البريد الإلكتروني فقط، أو القناتان معًا — وستصله التنبيهات التي تخصه (انتهاء الإقامات والمستندات، ومواعيد مسير الرواتب) عبر قناته المختارة. البريد المستخدم هو بريد دخوله الظاهر في جدول المستخدمين.</p>
     <div class="form-grid" style="grid-template-columns:1fr">
-      <div class="field"><label for="waInput">رقم الواتساب (بصيغة دولية)</label><input id="waInput" type="tel" dir="ltr" style="text-align:left" placeholder="+966 5x xxx xxxx" autocomplete="tel"></div>
+      <div class="field"><label for="waInput">رقم الواتساب (بصيغة دولية)</label><input id="waInput" type="tel" dir="ltr" style="text-align:left" placeholder="+966 5x xxx xxxx" autocomplete="tel">
+        <span class="muted" style="font-size:12px">اتركه فارغًا إذا لم تختر الواتساب قناةً لهذا المستخدم — أو لمسح رقم مسجل سابقًا.</span></div>
+      <div class="field"><label>قناة إشعارات التنبيهات</label>
+        <div class="chan-opts" role="radiogroup" aria-label="قناة إشعارات التنبيهات">
+          <label class="chan-opt"><input type="radio" name="ntfy" value="wa"> واتساب فقط</label>
+          <label class="chan-opt"><input type="radio" name="ntfy" value="email"> البريد الإلكتروني فقط</label>
+          <label class="chan-opt"><input type="radio" name="ntfy" value="both"> واتساب والبريد الإلكتروني معًا</label>
+        </div>
+      </div>
     </div>
     <div class="dlg-actions">
-      <button class="btn" type="submit">حفظ الرقم</button>
+      <button class="btn" type="submit">حفظ الإعدادات</button>
       <button class="btn ghost" type="button" id="waCancel">إلغاء</button>
     </div>
   </form>
@@ -812,7 +841,7 @@
       <li>سيعود 12 عاملًا تجريبيًا برواتبهم ومستنداتهم وسجلات رواتبهم الأصلية.</li>
       <li>ستعود بيانات المنشأة وفروعها الثلاثة والمستودع المركزي وسياراتها الثلاث بسائقيها كما كانت.</li>
       <li>ستعود العمولات الأصلية وحالات اعتمادها كما كانت.</li>
-      <li>سيُحذف أي عامل أو مستخدم أو عمولة أُضيفت أثناء التجربة، وستعود أرقام واتساب التنبيهات إلى المسجلة افتراضيًا.</li>
+      <li>سيُحذف أي عامل أو مستخدم أو عمولة أُضيفت أثناء التجربة، وستعود أرقام واتساب وقنوات إشعارات التنبيهات إلى المسجلة افتراضيًا.</li>
     </ul>
     <p class="muted">هذا الإجراء <b>لا يمكن التراجع عنه</b>. هل أنت متأكد أنك تريد استعادة النسخة التجريبية؟</p>
     <div class="dlg-actions">
@@ -1519,10 +1548,10 @@
 
   /* ---------- Users, login & permissions ---------- */
   var USERS=[
-    {name:"أحمد المالكي", email:"ahmed@maseer-demo.sa", pass:"1234", role:"owner", roleLabel:"المالك / المدير العام", last:"اليوم 08:12", wa:"+966 55 123 4567"},
-    {name:"سارة العتيبي", email:"sara@maseer-demo.sa", pass:"1234", role:"manager", roleLabel:"مديرة الموارد البشرية", last:"اليوم 09:40", wa:"+966 55 234 5678"},
-    {name:"خالد الشريف", email:"khaled@maseer-demo.sa", pass:"1234", role:"accountant", roleLabel:"المحاسب", last:"أمس 16:05", wa:"+966 55 345 6789"},
-    {name:"محمد عبد الرحمن علي", email:"mohamed@maseer-demo.sa", pass:"1234", role:"supervisor", roleLabel:"مشرف فرع — حي النرجس", last:"أمس 07:30", wa:""}
+    {name:"أحمد المالكي", email:"ahmed@maseer-demo.sa", pass:"1234", role:"owner", roleLabel:"المالك / المدير العام", last:"اليوم 08:12", wa:"+966 55 123 4567", notify:"both"},
+    {name:"سارة العتيبي", email:"sara@maseer-demo.sa", pass:"1234", role:"manager", roleLabel:"مديرة الموارد البشرية", last:"اليوم 09:40", wa:"+966 55 234 5678", notify:"wa"},
+    {name:"خالد الشريف", email:"khaled@maseer-demo.sa", pass:"1234", role:"accountant", roleLabel:"المحاسب", last:"أمس 16:05", wa:"+966 55 345 6789", notify:"email"},
+    {name:"محمد عبد الرحمن علي", email:"mohamed@maseer-demo.sa", pass:"1234", role:"supervisor", roleLabel:"مشرف فرع — حي النرجس", last:"أمس 07:30", wa:"", notify:"both"}
   ];
   var ROLE_LABELS={owner:"المالك", manager:"مدير الموارد البشرية", accountant:"المحاسب", supervisor:"مشرف فرع"};
   var TAB_PERMS={
@@ -1600,19 +1629,29 @@
     accountant:"دخلت بحساب <b>المحاسب</b>: تُعدّ مسير الرواتب والعمولات وتولّد ملف WPS، وتطّلع على الاشتراك والفواتير. الاعتماد النهائي للرواتب والعمولات وتغيير الباقة صلاحية المالك فقط.",
     supervisor:"دخلت بحساب <b>مشرف الفرع</b>: ترى عمال فرعك وتنبيهاتهم وعمولاتك الشخصية فقط — دون أي أرقام رواتب أو بيانات مالية للشركة."
   };
+  /* ---------- Alert notification channel per user: WhatsApp / email / both ---------- */
+  var NOTIFY_LABELS={wa:"واتساب فقط", email:"البريد الإلكتروني فقط", both:"واتساب والبريد معًا"};
+  function notifyOf(u){ return (u.notify==="email"||u.notify==="both") ? u.notify : "wa"; }
+  function chanHasWa(u){ var n=notifyOf(u); return n==="wa"||n==="both"; }
+  function chanHasEmail(u){ var n=notifyOf(u); return n==="email"||n==="both"; }
   function renderUsers(){
     document.getElementById("usersBody").innerHTML=USERS.map(function(u){
       var me=currentUser && u.email===currentUser.email;
-      var waCell=u.wa
-        ? '<span class="num" dir="ltr">'+u.wa+'</span><div class="wsub">تصله إشعارات التنبيهات على واتساب</div>'
-        : '<span class="pill warn">غير مسجل</span>';
+      var n=notifyOf(u);
+      var lines=[];
+      if(chanHasWa(u)) lines.push(u.wa ? 'واتساب: <span class="num" dir="ltr">'+u.wa+'</span>' : 'واتساب: <span class="pill warn">رقم غير مسجل</span>');
+      if(chanHasEmail(u)) lines.push('بريد: <span class="num" dir="ltr">'+u.email+'</span>');
+      var chanCell='<span class="pill '+(n==="both"?"ok":"gray")+'">'+NOTIFY_LABELS[n]+'</span>'+(lines.length?'<div class="wsub" style="margin-top:4px;line-height:1.8">'+lines.join('<br>')+'</div>':'');
+      var tests='';
+      if(chanHasWa(u) && u.wa) tests+=' <button class="btn wa small" type="button" data-watest="'+USERS.indexOf(u)+'">اختبار واتساب</button>';
+      if(chanHasEmail(u)) tests+=' <button class="btn mail small" type="button" data-emailtest="'+USERS.indexOf(u)+'">اختبار بريد</button>';
       return '<tr><td class="head-cell"><div><div class="wname">'+u.name+(me?' <span class="pill ok">هذا حسابك</span>':'')+'</div><div class="wsub">'+u.roleLabel+'</div></div></td>'+
       '<td data-l="البريد الإلكتروني"><span class="num" dir="ltr">'+u.email+'</span></td>'+
       '<td data-l="الدور"><span class="pill gray">'+ROLE_LABELS[u.role]+'</span></td>'+
-      '<td data-l="واتساب التنبيهات">'+waCell+'</td>'+
+      '<td data-l="قناة الإشعارات">'+chanCell+'</td>'+
       '<td data-l="الحالة"><span class="pill ok">نشط</span></td>'+
       '<td data-l="آخر دخول">'+u.last+'</td>'+
-      '<td class="head-cell"><button class="btn ghost small" type="button" data-wa="'+USERS.indexOf(u)+'">'+(u.wa?"تعديل رقم الواتساب":"إضافة رقم واتساب")+'</button>'+(u.wa?' <button class="btn wa small" type="button" data-watest="'+USERS.indexOf(u)+'">إرسال تنبيه تجريبي</button>':'')+'</td></tr>';
+      '<td class="head-cell"><button class="btn ghost small" type="button" data-wa="'+USERS.indexOf(u)+'">إعدادات الإشعارات</button>'+tests+'</td></tr>';
     }).join("");
     var wbtns=document.querySelectorAll("[data-wa]");
     for(var wi=0;wi<wbtns.length;wi++){ wbtns[wi].addEventListener("click",function(){ openWaDlg(parseInt(this.getAttribute("data-wa"),10)); }); }
@@ -1625,8 +1664,16 @@
         showToast("رقم واتساب «"+u.name+"» المسجل غير مكتمل — عدّله أولًا ثم أعد المحاولة.");
       }
     }); }
+    var ebtns=document.querySelectorAll("[data-emailtest]");
+    for(var ei=0;ei<ebtns.length;ei++){ ebtns[ei].addEventListener("click",function(){
+      var u=USERS[parseInt(this.getAttribute("data-emailtest"),10)]; if(!u) return;
+      openMail(u.email, MAIL_SUBJECTS.iqama, WA_MSGS.iqama);
+      showToast("فُتح تطبيق البريد عندك وبداخله تنبيه تجريبي جاهز إلى بريد «"+u.name+"» ("+u.email+") — اضغط «إرسال» داخل تطبيق البريد وستصل الرسالة فعليًا إلى هذا البريد.","تم فتح البريد للإرسال");
+    }); }
     var wtn=document.getElementById("waTestNum");
     if(wtn && !wtn.value && currentUser && currentUser.wa) wtn.value=currentUser.wa;
+    var nte=document.getElementById("ntTestEmail");
+    if(nte && !nte.value && currentUser && currentUser.email) nte.value=currentUser.email;
   }
   var userDlg=document.getElementById("userDlg");
   document.getElementById("addUserBtn").addEventListener("click",function(){ if(userDlg.showModal) userDlg.showModal(); });
@@ -1637,19 +1684,21 @@
     if(!nm) return;
     var role=document.getElementById("uRole").value;
     var wa=document.getElementById("uWa").value.trim();
+    var notify=document.getElementById("uNotify").value;
     USERS.push({
       name:nm,
       email:document.getElementById("uEmail").value.trim()||"user@maseer-demo.sa",
       pass:"1234", role:role,
       roleLabel:document.getElementById("uJob").value.trim()||ROLE_LABELS[role],
       last:"لم يدخل بعد",
-      wa:wa
+      wa:wa,
+      notify:notify
     });
     userDlg.close(); this.reset(); renderUsers();
-    showToast("تم إنشاء حساب «"+nm+"» بدور "+ROLE_LABELS[role]+" — كلمة المرور التجريبية 1234"+(wa?"، وستصله إشعارات التنبيهات على واتساب":""));
+    showToast("تم إنشاء حساب «"+nm+"» بدور "+ROLE_LABELS[role]+" — كلمة المرور التجريبية 1234، وقناة إشعاراته: "+NOTIFY_LABELS[notify]);
   });
 
-  /* ---------- WhatsApp notification number per user ---------- */
+  /* ---------- Notification settings per user: WhatsApp number + channel ---------- */
   var waDlg=document.getElementById("waDlg");
   var waIdx=-1;
   function openWaDlg(idx){
@@ -1657,6 +1706,9 @@
     waIdx=idx;
     document.getElementById("waUserName").textContent=u.name;
     document.getElementById("waInput").value=u.wa||"";
+    var n=notifyOf(u);
+    var radios=document.querySelectorAll('input[name="ntfy"]');
+    for(var ri=0;ri<radios.length;ri++){ radios[ri].checked = radios[ri].value===n; }
     if(waDlg.showModal) waDlg.showModal();
   }
   document.getElementById("waCancel").addEventListener("click",function(){ waDlg.close(); });
@@ -1664,10 +1716,13 @@
     e.preventDefault();
     var u=USERS[waIdx]; if(!u) return;
     u.wa=document.getElementById("waInput").value.trim();
+    var sel=document.querySelector('input[name="ntfy"]:checked');
+    u.notify=sel?sel.value:"wa";
     waDlg.close(); renderUsers();
-    showToast(u.wa
-      ? "تم حفظ رقم واتساب «"+u.name+"» — ستصله عليه إشعارات التنبيهات"
-      : "تم مسح رقم واتساب «"+u.name+"» — لن تصله إشعارات واتساب بعد الآن");
+    var msg="قناة إشعارات «"+u.name+"» الآن: "+NOTIFY_LABELS[notifyOf(u)];
+    if(chanHasWa(u)) msg+= u.wa ? " — رقم الواتساب: "+u.wa : " — تنبيه: اخترت الواتساب قناةً لكن لا يوجد رقم مسجل، فلن تصله رسائل واتساب حتى تسجيل الرقم";
+    if(chanHasEmail(u)) msg+=" — البريد: "+u.email;
+    showToast(msg, "تم حفظ إعدادات الإشعارات");
   });
 
   /* ---------- Real WhatsApp test — opens wa.me with the alert prefilled ----------
@@ -1698,21 +1753,67 @@
     window.open("https://wa.me/"+d+"?text="+encodeURIComponent(msg),"_blank","noopener");
     return true;
   }
+  /* ---------- Real email test — opens the visitor's mail app (mailto:) ----------
+     Same honesty rule as WhatsApp: a static demo has no mail server, so the
+     genuine test available now is a prefilled message in the visitor's own
+     mail app; one tap on "Send" there delivers a real email. Automatic
+     sending needs an SMTP mail service + server in the production build. */
+  var MAIL_SUBJECTS={
+    iqama:"تنبيه من «مسير»: إقامة تنتهي قريبًا — راجيش كومار سينغ",
+    health:"تنبيه من «مسير»: شهادة صحية وتأمين منتهيان — محمد شفيق الإسلام",
+    payroll:"تنبيه من «مسير»: مسير رواتب نوفمبر 2026 جاهز للاعتماد"
+  };
+  function openMail(addr, subject, body){
+    var a=document.createElement("a");
+    a.href="mailto:"+addr+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); a.remove();
+  }
   var waTestKind=document.getElementById("waTestKind"),
       waTestMsg=document.getElementById("waTestMsg"),
       waTestNum=document.getElementById("waTestNum"),
-      waTestErr=document.getElementById("waTestErr");
+      waTestErr=document.getElementById("waTestErr"),
+      ntTestEmail=document.getElementById("ntTestEmail"),
+      ntChannel=document.getElementById("ntChannel"),
+      waSendBtn=document.getElementById("waTestBtn");
   function syncWaTestMsg(){ if(waTestMsg) waTestMsg.value=WA_MSGS[waTestKind.value]||WA_MSGS.iqama; }
   if(waTestKind){ waTestKind.addEventListener("change",syncWaTestMsg); syncWaTestMsg(); }
-  document.getElementById("waTestBtn").addEventListener("click",function(){
-    var d=normalizeWa(waTestNum.value);
-    if(!d){
-      waTestErr.textContent="الرقم غير مكتمل أو غير صحيح — اكتبه محليًا (01… لمصر أو 05… للسعودية) أو دوليًا بكود الدولة، مثال: 2010xxxxxxxx أو 9665xxxxxxxx.";
-      waTestErr.classList.add("show"); waTestNum.focus(); return;
+  var SEND_LABELS={wa:"إرسال تنبيه تجريبي عبر واتساب", email:"إرسال تنبيه تجريبي عبر البريد الإلكتروني", both:"إرسال تنبيه تجريبي عبر واتساب والبريد معًا"};
+  function syncSendBtn(){
+    if(!ntChannel||!waSendBtn) return;
+    var ch=ntChannel.value;
+    waSendBtn.textContent=SEND_LABELS[ch]||SEND_LABELS.wa;
+    waSendBtn.className="btn "+(ch==="wa"?"wa":(ch==="email"?"mail":""));
+  }
+  if(ntChannel){ ntChannel.addEventListener("change",syncSendBtn); syncSendBtn(); }
+  if(waSendBtn) waSendBtn.addEventListener("click",function(){
+    var ch=ntChannel?ntChannel.value:"wa";
+    var msg=waTestMsg.value;
+    var errs=[];
+    var d=null;
+    if(ch==="wa"||ch==="both"){
+      d=normalizeWa(waTestNum.value);
+      if(!d) errs.push("رقم الواتساب غير مكتمل أو غير صحيح — اكتبه محليًا (01… لمصر أو 05… للسعودية) أو دوليًا بكود الدولة، مثال: 2010xxxxxxxx أو 9665xxxxxxxx.");
+    }
+    var em=ntTestEmail?(ntTestEmail.value||"").trim():"";
+    if(ch==="email"||ch==="both"){
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) errs.push("البريد الإلكتروني غير صحيح — اكتب بريدًا كاملًا مثل name@example.com.");
+    }
+    if(errs.length){
+      waTestErr.textContent=errs.join(" ");
+      waTestErr.classList.add("show");
+      if((ch==="wa"||ch==="both") && !d) waTestNum.focus(); else if(ntTestEmail) ntTestEmail.focus();
+      return;
     }
     waTestErr.classList.remove("show");
-    window.open("https://wa.me/"+d+"?text="+encodeURIComponent(waTestMsg.value),"_blank","noopener");
-    showToast("فُتح واتساب وبداخله رسالة التنبيه جاهزة للرقم "+d+" — اضغط «إرسال» داخل واتساب وستصل الرسالة فعليًا إلى صاحب الرقم. لو الرقم رقمك، افتح واتساب وستجد الرسالة بانتظار إرسالها إلى نفسك.","تم فتح واتساب للإرسال");
+    if(d) window.open("https://wa.me/"+d+"?text="+encodeURIComponent(msg),"_blank","noopener");
+    if(ch==="email"||ch==="both") openMail(em, MAIL_SUBJECTS[waTestKind.value]||MAIL_SUBJECTS.iqama, msg);
+    if(ch==="wa"){
+      showToast("فُتح واتساب وبداخله رسالة التنبيه جاهزة للرقم "+d+" — اضغط «إرسال» داخل واتساب وستصل الرسالة فعليًا إلى صاحب الرقم. لو الرقم رقمك، افتح واتساب وستجد الرسالة بانتظار إرسالها إلى نفسك.","تم فتح واتساب للإرسال");
+    } else if(ch==="email"){
+      showToast("فُتح تطبيق البريد عندك وبداخله رسالة التنبيه جاهزة إلى "+em+" — اضغط «إرسال» داخل تطبيق البريد وستصل الرسالة فعليًا إلى هذا البريد.","تم فتح البريد للإرسال");
+    } else {
+      showToast("فُتح واتساب وتطبيق البريد معًا، وبداخل كلٍّ منهما رسالة التنبيه جاهزة — إلى الرقم "+d+" وإلى البريد "+em+". اضغط «إرسال» في كلٍّ منهما وستصل الرسالتان فعليًا.","تم فتح واتساب والبريد للإرسال");
+    }
   });
 
   function applySession(){
