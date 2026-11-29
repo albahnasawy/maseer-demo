@@ -218,6 +218,17 @@
   .bar.amber i{background:var(--amber)} .bar.red i{background:var(--red)}
 
   .note{border:1px dashed var(--amber);background:var(--amber-soft);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:18px}
+  /* ===== Subscription plans ===== */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:860px){.plans{grid-template-columns:1fr}}
+  .plan{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--surface);display:flex;flex-direction:column;gap:7px}
+  .plan.current{border-color:var(--brand);background:var(--brand-soft)}
+  .plan .pname{font-weight:700;font-size:16px}
+  .plan .pprice{font-size:25px;font-weight:700;line-height:1.3}
+  .plan .pprice small{font-size:12.5px;font-weight:600;color:var(--ink2)}
+  .plan ul{margin:4px 0 10px;padding-inline-start:20px;font-size:13.5px;color:var(--ink2);line-height:1.9}
+  .plan .btn{margin-top:auto}
+  .plan .btn[disabled]{opacity:.6;cursor:default}
   /* ===== Floating notification (toast) — branded card ===== */
   .toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(50%) translateY(26px);opacity:0;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 48px -14px rgba(11,43,58,.38),0 3px 10px rgba(11,43,58,.14);z-index:95;width:min(440px,92vw);overflow:hidden;transition:transform .42s cubic-bezier(.21,1.02,.55,1.01),opacity .3s ease}
   .toast.show{transform:translateX(50%) translateY(0);opacity:1}
@@ -366,6 +377,7 @@
     <button type="button" role="tab" aria-selected="false" data-tab="commissions">العمولات والمكافآت</button>
     <button type="button" role="tab" aria-selected="false" data-tab="eos">حاسبة نهاية الخدمة</button>
     <button type="button" role="tab" aria-selected="false" data-tab="facility">بيانات المنشأة</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="billing">الاشتراك والفواتير</button>
     <button type="button" role="tab" aria-selected="false" data-tab="users">المستخدمون والصلاحيات</button>
   </nav>
 
@@ -546,6 +558,35 @@
     <div class="note"><b>الربط يعمل فعليًا في هذا النموذج:</b> جرّب إضافة مخزن جديد ثم إضافة عامل واختيار المخزن موقعًا له، أو إسناد سيارة إلى سائق التوصيل وافتح ملفه من تبويب «العمال» لتجد السيارة في بياناته.</div>
   </section>
 
+  <!-- ============ SUBSCRIPTION & BILLING ============ -->
+  <section class="panel hidden" id="panel-billing">
+    <h2 class="sec">الاشتراك والفواتير</h2>
+    <p class="muted">اشتراك «مسير» شهري، ويُحسب بعدد العمال الفعّالين المسجلين في منشأتك: لكل عامل سعر ثابت حسب باقتك، فكلما أضفت عاملًا زاد الإجمالي الشهري تلقائيًا. ولكل باقة حد أقصى لعدد العمال — عند بلوغه يتوقف إضافة عمال جدد حتى ترقّي الباقة.</p>
+    <div class="pay-total">
+      <div class="box"><div class="t">الباقة الحالية</div><div class="v" id="billPlanName" style="font-size:18px;padding-top:3px">—</div></div>
+      <div class="box"><div class="t">عدد العمال الحالي</div><div class="v num" id="billWorkers">—</div></div>
+      <div class="box"><div class="t">سعر العامل شهريًا</div><div class="v num" id="billPrice">—</div></div>
+      <div class="box"><div class="t">الإجمالي الشهري الحالي</div><div class="v num" id="billTotal">—</div></div>
+      <div class="box"><div class="t">حد الباقة (عامل)</div><div class="v num" id="billLimit">—</div></div>
+    </div>
+    <p class="muted" id="billUsageTxt" style="margin:2px 0 8px" role="status"></p>
+    <div class="bar" id="billBar" style="height:11px;margin-bottom:20px"><i id="billUsageBar" style="width:0%"></i></div>
+
+    <h2 class="sec">الباقات والترقية</h2>
+    <div class="plans" id="plansGrid"></div>
+    <p class="muted" style="margin-top:10px">تغيير الباقة صلاحية <b>المالك</b> فقط؛ المحاسب يطّلع على الاشتراك والفواتير دون تغييرها. جرّب بنفسك: أضف عمالًا من تبويب «العمال» حتى تبلغ حد الباقة ولاحظ توقف الإضافة، ثم رقِّ الباقة من هنا وأكمل الإضافة.</p>
+
+    <h2 class="sec">الفواتير وسجل الدفع</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>رقم الفاتورة</th><th>الفترة</th><th>عدد العمال</th><th>سعر العامل</th><th>الإجمالي</th><th>الحالة</th></tr></thead>
+        <tbody id="invBody"></tbody>
+      </table>
+    </div>
+    <div class="checkline" style="margin-top:14px"><span>وسيلة الدفع المسجلة: <b>مدى •••• 4419</b> — تجديد تلقائي في 1 ديسمبر 2026، وتُرسل الفاتورة إلى البريد الرسمي للمنشأة وواتساب المالك.</span><span class="st pill ok">التجديد التلقائي مفعّل</span></div>
+    <div class="note"><b>كيف يُحتسب الاشتراك في النسخة الفعلية؟</b> يُقرأ عدد العمال من سجلات الخادم مباشرة — لا من رقم يُدخله العميل — فيتحدث الإجمالي تلقائيًا مع كل إضافة عامل أو إنهاء خدمته، ويُحتسب العامل الجديد من يوم إضافته. وعند بلوغ حد الباقة يتوقف إضافة عمال جدد حتى الترقية، ولو فشل التجديد التلقائي تُنبَّه المنشأة وتُمنح مهلة قبل إيقاف الإضافة والتعديل.</div>
+  </section>
+
   <!-- ============ USERS & PERMISSIONS ============ -->
   <section class="panel hidden" id="panel-users">
     <h2 class="sec">المستخدمون والصلاحيات</h2>
@@ -576,6 +617,8 @@
           <tr><td>حاسبة نهاية الخدمة</td><td><span class="perm-y">✓</span></td><td><span class="perm-y">✓</span></td><td><span class="perm-y">✓</span></td><td><span class="perm-n">—</span></td></tr>
           <tr><td>إدارة المستخدمين والصلاحيات</td><td><span class="perm-y">✓</span></td><td><span class="perm-n">—</span></td><td><span class="perm-n">—</span></td><td><span class="perm-n">—</span></td></tr>
           <tr><td>بيانات المنشأة والفروع والمخازن والسيارات والسائقون</td><td><span class="perm-y">✓</span></td><td><span class="perm-y">✓</span></td><td><span class="perm-n">—</span></td><td><span class="perm-n">—</span></td></tr>
+          <tr><td>عرض الاشتراك والفواتير</td><td><span class="perm-y">✓</span></td><td><span class="perm-n">—</span></td><td><span class="perm-v">عرض فقط</span></td><td><span class="perm-n">—</span></td></tr>
+          <tr><td>تغيير الباقة والترقية</td><td><span class="perm-y">✓</span></td><td><span class="perm-n">—</span></td><td><span class="perm-n">—</span></td><td><span class="perm-n">—</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -625,7 +668,7 @@
   </section>
 
   <div class="note" style="max-width:1180px">
-    <b>هذا نموذج تجريبي (Prototype)</b> ببيانات وهمية بالكامل لغرض تجربة التصميم وتدفق الشاشات. جرّب: سجّل الخروج وادخل بحساب مختلف لتلاحظ اختلاف الصلاحيات، أضف عاملًا جديدًا، افتح ملف أي عامل من زر «الملف» أو «تعديل الراتب»: بحساب المالك أو المحاسب ستجد حقول تعديل الراتب الأساسي والبدلات وزر «حفظ تعديل الراتب» ثابتًا أسفل شاشة الملف، وأي حفظ ينعكس فورًا على المسير ويُسجَّل في سجل رواتب العامل، أما بحساب مديرة الموارد البشرية أو مشرف الفرع فالملف للاطّلاع فقط دون أي حقول تعديل، أضف عمولة بحساب المحاسب ثم اعتمدها بحساب المالك وشاهدها تُضاف إلى صافي الراتب، وولّد ملف الرواتب، وبحساب المالك افتح «المستخدمون والصلاحيات» لتسجيل رقم واتساب تنبيهات لأي مستخدم، أو لتصفير البيانات بالكامل — بما فيها البيانات التجريبية — والبدء من الصفر ثم استعادة النسخة التجريبية في أي وقت من نفس القسم، وافتح «بيانات المنشأة» (للمالك ومدير الموارد البشرية) لتعديل بيانات الشركة وإضافة فرع أو مخزن جديد وربط العمال به، وتسجيل السيارات وإسنادها إلى مواقعها وسائقيها. لا تُدخل بيانات حقيقية.
+    <b>هذا نموذج تجريبي (Prototype)</b> ببيانات وهمية بالكامل لغرض تجربة التصميم وتدفق الشاشات. جرّب: سجّل الخروج وادخل بحساب مختلف لتلاحظ اختلاف الصلاحيات، أضف عاملًا جديدًا، افتح ملف أي عامل من زر «الملف» أو «تعديل الراتب»: بحساب المالك أو المحاسب ستجد حقول تعديل الراتب الأساسي والبدلات وزر «حفظ تعديل الراتب» ثابتًا أسفل شاشة الملف، وأي حفظ ينعكس فورًا على المسير ويُسجَّل في سجل رواتب العامل، أما بحساب مديرة الموارد البشرية أو مشرف الفرع فالملف للاطّلاع فقط دون أي حقول تعديل، أضف عمولة بحساب المحاسب ثم اعتمدها بحساب المالك وشاهدها تُضاف إلى صافي الراتب، وولّد ملف الرواتب، وبحساب المالك افتح «المستخدمون والصلاحيات» لتسجيل رقم واتساب تنبيهات لأي مستخدم، أو لتصفير البيانات بالكامل — بما فيها البيانات التجريبية — والبدء من الصفر ثم استعادة النسخة التجريبية في أي وقت من نفس القسم، وافتح «بيانات المنشأة» (للمالك ومدير الموارد البشرية) لتعديل بيانات الشركة وإضافة فرع أو مخزن جديد وربط العمال به، وتسجيل السيارات وإسنادها إلى مواقعها وسائقيها، وافتح «الاشتراك والفواتير» (للمالك والمحاسب) لترى كيف يُحسب الاشتراك الشهري بعدد العمال الحالي وسعر العامل وحد الباقة، وجرّب ترقية الباقة بحساب المالك وملاحظة توقف إضافة العمال عند بلوغ حد الباقة الحالية. لا تُدخل بيانات حقيقية.
   </div>
 </div>
 
@@ -788,6 +831,18 @@
       <button class="btn ghost" type="button" id="vehicleCancel">إلغاء</button>
     </div>
   </form>
+</dialog>
+
+<!-- Change plan dialog (owner only) -->
+<dialog id="planDlg" aria-labelledby="planDlgTitle">
+  <div class="dlg-in">
+    <h3 id="planDlgTitle">تغيير الباقة</h3>
+    <p id="planDlgBody" style="margin:6px 0 0"></p>
+    <div class="dlg-actions">
+      <button class="btn" type="button" id="planConfirm">تأكيد تغيير الباقة</button>
+      <button class="btn ghost" type="button" id="planCancel">إلغاء</button>
+    </div>
+  </div>
 </dialog>
 
 <!-- Worker profile sheet -->
@@ -1268,7 +1323,7 @@
   var tabBtns=document.querySelectorAll(".tabs [data-tab]");
   function showTab(name){
     tabBtns.forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-tab")===name ? "true":"false"); });
-    ["dash","workers","alerts","payroll","commissions","eos","facility","users"].forEach(function(t){
+    ["dash","workers","alerts","payroll","commissions","eos","facility","billing","users"].forEach(function(t){
       document.getElementById("panel-"+t).classList.toggle("hidden", t!==name);
     });
   }
@@ -1365,6 +1420,76 @@
     showToast("تم حفظ العمولة بحالة «بانتظار الاعتماد» — لن تُصرف قبل اعتماد المالك");
   });
 
+  /* ---------- Subscription & billing — monthly per-worker pricing ---------- */
+  var PLANS=[
+    {name:"الباقة الأساسية", price:22, limit:10, feats:["تنبيهات انتهاء الإقامات والمستندات والشهادات الصحية","مسير رواتب شهري وملف WPS","مستخدم واحد للمنشأة"]},
+    {name:"باقة النمو", price:18, limit:20, feats:["كل مزايا الباقة الأساسية","فروع ومخازن متعددة وربط العمال والسيارات بها","إدارة العمولات والمكافآت","حتى 4 مستخدمين بصلاحيات مختلفة"]},
+    {name:"باقة الأعمال", price:14, limit:50, feats:["كل مزايا باقة النمو","حتى 10 مستخدمين بصلاحيات مختلفة","تقارير امتثال وتوطين موسعة","دعم ذو أولوية"]}
+  ];
+  var currentPlanIdx=1; /* باقة النمو — الباقة الحالية في هذا النموذج */
+  var INVOICES=[
+    {no:"INV-2026-10", period:"أكتوبر 2026", count:12, price:18},
+    {no:"INV-2026-09", period:"سبتمبر 2026", count:12, price:18},
+    {no:"INV-2026-08", period:"أغسطس 2026", count:11, price:18}
+  ];
+  function planLimitReached(){ return workers.length>=PLANS[currentPlanIdx].limit; }
+  function renderBilling(){
+    var plan=PLANS[currentPlanIdx];
+    var count=workers.length;
+    var monthly=count*plan.price;
+    var pct=plan.limit?Math.min(100,Math.round(count/plan.limit*100)):0;
+    document.getElementById("billPlanName").textContent=plan.name;
+    document.getElementById("billWorkers").textContent=count;
+    document.getElementById("billPrice").innerHTML=fmtNum(plan.price)+' <small>ر.س</small>';
+    document.getElementById("billTotal").innerHTML=fmtNum(monthly)+' <small>ر.س</small>';
+    document.getElementById("billLimit").textContent=plan.limit;
+    document.getElementById("billUsageTxt").innerHTML="استخدمت <b class=\"num\">"+count+"</b> من أصل <b class=\"num\">"+plan.limit+"</b> عاملًا في "+plan.name+" (<span class=\"num\">"+pct+"%</span>) — متبقٍّ <b class=\"num\">"+Math.max(0,plan.limit-count)+"</b> مقعد قبل بلوغ حد الباقة."+(pct>=100?" <b>بلغت الحد الأقصى: إضافة عمال جدد متوقفة حتى ترقّي الباقة.</b>":"");
+    var bb=document.getElementById("billBar");
+    bb.className="bar"+(pct>=100?" red":(pct>=80?" amber":""));
+    document.getElementById("billUsageBar").style.width=pct+"%";
+    document.getElementById("plansGrid").innerHTML=PLANS.map(function(p,i){
+      var cur=i===currentPlanIdx;
+      var btn;
+      if(cur) btn='<button class="btn ghost" type="button" disabled>باقتك الحالية</button>';
+      else if(!can("upgradePlan")) btn='<button class="btn ghost" type="button" disabled>'+(i>currentPlanIdx?"الترقية بصلاحية المالك فقط":"التغيير بصلاحية المالك فقط")+'</button>';
+      else btn='<button class="btn" type="button" data-plan="'+i+'">'+(i>currentPlanIdx?"ترقية إلى هذه الباقة":"التبديل إلى هذه الباقة")+'</button>';
+      return '<div class="plan'+(cur?" current":"")+'">'+
+        '<div style="display:flex;align-items:center;gap:8px"><span class="pname">'+p.name+'</span>'+(cur?'<span class="pill ok">الحالية</span>':'')+'</div>'+
+        '<div class="pprice num">'+p.price+' <small>ر.س / عامل / شهر</small></div>'+
+        '<div class="muted">حتى <b class="num">'+p.limit+'</b> عاملًا — بعدد عمالك الحالي (<span class="num">'+count+'</span>) يكون الإجمالي <b class="num">'+fmtNum(count*p.price)+'</b> ر.س شهريًا</div>'+
+        '<ul>'+p.feats.map(function(f){ return "<li>"+f+"</li>"; }).join("")+'</ul>'+
+        btn+'</div>';
+    }).join("");
+    var pbtns=document.querySelectorAll("[data-plan]");
+    for(var pi=0;pi<pbtns.length;pi++){ pbtns[pi].addEventListener("click",function(){ openPlanDlg(parseInt(this.getAttribute("data-plan"),10)); }); }
+    var curRow='<tr><td class="head-cell"><span class="num" dir="ltr">INV-2026-11</span></td><td data-l="الفترة">نوفمبر 2026 (الشهر الحالي)</td><td data-l="عدد العمال"><span class="num">'+count+'</span></td><td data-l="سعر العامل"><span class="num">'+plan.price+'</span> ر.س</td><td data-l="الإجمالي"><b class="num">'+fmtNum(monthly)+'</b> ر.س</td><td data-l="الحالة"><span class="pill warn">تُصدر في 1 ديسمبر 2026</span></td></tr>';
+    document.getElementById("invBody").innerHTML=curRow+INVOICES.map(function(v){
+      return '<tr><td class="head-cell"><span class="num" dir="ltr">'+v.no+'</span></td><td data-l="الفترة">'+v.period+'</td><td data-l="عدد العمال"><span class="num">'+v.count+'</span></td><td data-l="سعر العامل"><span class="num">'+v.price+'</span> ر.س</td><td data-l="الإجمالي"><b class="num">'+fmtNum(v.count*v.price)+'</b> ر.س</td><td data-l="الحالة"><span class="pill ok">مدفوعة</span></td></tr>';
+    }).join("");
+  }
+  var planDlg=document.getElementById("planDlg"), planTargetIdx=-1;
+  function openPlanDlg(idx){
+    if(!can("upgradePlan")){ showToast("تغيير الباقة صلاحية المالك فقط"); return; }
+    var p=PLANS[idx]; if(!p) return;
+    if(p.limit<workers.length){
+      showToast("لا يمكن التبديل إلى «"+p.name+"»: حدّها "+p.limit+" عاملًا وعدد عمالك الحالي "+workers.length+" — اختر باقة بحد أعلى من عدد عمالك");
+      return;
+    }
+    planTargetIdx=idx;
+    document.getElementById("planDlgTitle").textContent=(idx>currentPlanIdx?"ترقية الباقة إلى ":"التبديل إلى ")+p.name;
+    document.getElementById("planDlgBody").innerHTML="ستصبح باقتك <b>"+p.name+"</b>: سعر العامل <b class=\"num\">"+p.price+"</b> ر.س شهريًا، وحد الباقة <b class=\"num\">"+p.limit+"</b> عاملًا. بعدد عمالك الحالي (<span class=\"num\">"+workers.length+"</span>) سيكون إجمالي اشتراكك الشهري <b class=\"num\">"+fmtNum(workers.length*p.price)+"</b> ر.س بدلًا من <span class=\"num\">"+fmtNum(workers.length*PLANS[currentPlanIdx].price)+"</span> ر.س، ويسري التغيير من دورة الفوترة التالية (1 ديسمبر 2026) في هذا النموذج التجريبي.";
+    if(planDlg.showModal) planDlg.showModal();
+  }
+  document.getElementById("planCancel").addEventListener("click",function(){ planDlg.close(); });
+  document.getElementById("planConfirm").addEventListener("click",function(){
+    if(planTargetIdx<0) return;
+    currentPlanIdx=planTargetIdx;
+    planTargetIdx=-1;
+    planDlg.close();
+    renderBilling();
+    showToast("أصبحت باقتك «"+PLANS[currentPlanIdx].name+"» — حد العمال الآن "+PLANS[currentPlanIdx].limit+" عاملًا بسعر "+PLANS[currentPlanIdx].price+" ر.س للعامل شهريًا.", "تم تغيير الباقة بنجاح");
+  });
+
   /* ---------- Users, login & permissions ---------- */
   var USERS=[
     {name:"أحمد المالكي", email:"ahmed@maseer-demo.sa", pass:"1234", role:"owner", roleLabel:"المالك / المدير العام", last:"اليوم 08:12", wa:"+966 55 123 4567"},
@@ -1382,6 +1507,7 @@
     commissions:["owner","accountant","supervisor"],
     eos:["owner","manager","accountant"],
     facility:["owner","manager"],
+    billing:["owner","accountant"],
     users:["owner"]
   };
   var ACT_PERMS={
@@ -1393,6 +1519,7 @@
     approveCommission:["owner"],
     manageUsers:["owner"],
     manageFacility:["owner","manager"],
+    upgradePlan:["owner"],
     resetData:["owner"]
   };
   var currentUser=null;
@@ -1443,7 +1570,7 @@
   var roleNotes={
     owner:"دخلت بحساب <b>المالك</b>: صلاحيات كاملة — ترى الصورة المالية والمخاطر، وتعتمد مسير الرواتب والعمولات نهائيًا، وتدير حسابات المستخدمين.",
     manager:"دخلت بحساب <b>مديرة الموارد البشرية</b>: تديرين العمال والمستندات والتنبيهات وحاسبة نهاية الخدمة. شاشات الرواتب والعمولات والمستخدمين غير مفعّلة لهذا الدور.",
-    accountant:"دخلت بحساب <b>المحاسب</b>: تُعدّ مسير الرواتب والعمولات وتولّد ملف WPS. الاعتماد النهائي للرواتب والعمولات صلاحية المالك فقط.",
+    accountant:"دخلت بحساب <b>المحاسب</b>: تُعدّ مسير الرواتب والعمولات وتولّد ملف WPS، وتطّلع على الاشتراك والفواتير. الاعتماد النهائي للرواتب والعمولات وتغيير الباقة صلاحية المالك فقط.",
     supervisor:"دخلت بحساب <b>مشرف الفرع</b>: ترى عمال فرعك وتنبيهاتهم وعمولاتك الشخصية فقط — دون أي أرقام رواتب أو بيانات مالية للشركة."
   };
   function renderUsers(){
@@ -1521,7 +1648,7 @@
     document.getElementById("addUserBtn").style.display=can("manageUsers")?"":"none";
     document.getElementById("resetDataBtn").style.display=can("resetData")?"":"none";
     var zb=document.getElementById("zeroDataBtn"); if(zb) zb.style.display=can("resetData")?"":"none";
-    renderSiteSelects(); renderWorkers(); renderPayroll(); renderCommissions(); renderUsers(); renderFacility(); fillFacilityForm();
+    renderSiteSelects(); renderWorkers(); renderPayroll(); renderCommissions(); renderUsers(); renderFacility(); renderBilling(); fillFacilityForm();
     if(typeof updateDataStateUI==="function") updateDataStateUI();
     updateKpiCards();
     var home={owner:"dash", manager:"workers", accountant:"payroll", supervisor:"commissions"}[currentUser.role];
@@ -1558,10 +1685,23 @@
 
   /* ---------- Add worker ---------- */
   var dlg=document.getElementById("workerDlg");
-  document.getElementById("addWorkerBtn").addEventListener("click",function(){ if(dlg.showModal) dlg.showModal(); });
+  document.getElementById("addWorkerBtn").addEventListener("click",function(){
+    if(planLimitReached()){
+      showToast("وصلت إلى حد باقتك الحالية ("+PLANS[currentPlanIdx].limit+" عاملًا في «"+PLANS[currentPlanIdx].name+"») — رقِّ الباقة من شاشة «الاشتراك والفواتير» لتتمكن من إضافة عمال جدد", "بلغت حد الباقة");
+      showTab("billing");
+      return;
+    }
+    if(dlg.showModal) dlg.showModal();
+  });
   document.getElementById("dlgCancel").addEventListener("click",function(){ dlg.close(); });
   document.getElementById("workerForm").addEventListener("submit",function(e){
     e.preventDefault();
+    if(planLimitReached()){
+      dlg.close();
+      showToast("وصلت إلى حد باقتك الحالية ("+PLANS[currentPlanIdx].limit+" عاملًا في «"+PLANS[currentPlanIdx].name+"») — رقِّ الباقة من شاشة «الاشتراك والفواتير» لتتمكن من إضافة عمال جدد", "بلغت حد الباقة");
+      showTab("billing");
+      return;
+    }
     var name=document.getElementById("fName").value.trim();
     if(!name) return;
     var sal=parseFloat(document.getElementById("fSalary").value)||0;
@@ -1573,8 +1713,8 @@
       iban:document.getElementById("fIban").value.trim()||"SA00 8000 •••• 0000"
     });
     dlg.close(); this.reset(); document.getElementById("fSalary").value="2500";
-    renderWorkers(); renderAlerts(); renderPayroll();
-    showToast("تمت إضافة «"+name+"» إلى قائمة العمال والمسير");
+    renderWorkers(); renderAlerts(); renderPayroll(); renderBilling();
+    showToast("تمت إضافة «"+name+"» إلى قائمة العمال والمسير — أصبح عدد العمال "+workers.length+" من حد باقة "+PLANS[currentPlanIdx].limit+"، والإجمالي الشهري للاشتراك "+fmtNum(workers.length*PLANS[currentPlanIdx].price)+" ر.س");
   });
 
   /* ---------- Facility data, sites & vehicles: rendering and linking ---------- */
@@ -1818,7 +1958,7 @@
   }
 
   /* ---------- Data state: full wipe to zero + restore demo (owner only) ---------- */
-  var INITIAL_DATA=JSON.parse(JSON.stringify({workers:workers, commissions:commissions, overtime:overtime, deduct:deduct, users:USERS, facility:facility, sites:sites, vehicles:vehicles}));
+  var INITIAL_DATA=JSON.parse(JSON.stringify({workers:workers, commissions:commissions, overtime:overtime, deduct:deduct, users:USERS, facility:facility, sites:sites, vehicles:vehicles, plan:currentPlanIdx}));
   function updateDataStateUI(){
     var note=document.getElementById("dataStateNote");
     if(note){
@@ -1849,7 +1989,7 @@
     document.getElementById("wSite").value="";
     document.getElementById("wStatus").value="";
     document.getElementById("paySite").value="";
-    renderSiteSelects(); renderWorkers(); renderAlerts(); renderPayroll(); renderCommissions(); renderUsers(); renderFacility();
+    renderSiteSelects(); renderWorkers(); renderAlerts(); renderPayroll(); renderCommissions(); renderUsers(); renderFacility(); renderBilling();
     updateDataStateUI();
   }
   function openRestoreDlg(){
@@ -1900,6 +2040,7 @@
     facility=JSON.parse(JSON.stringify(INITIAL_DATA.facility));
     sites=JSON.parse(JSON.stringify(INITIAL_DATA.sites));
     vehicles=JSON.parse(JSON.stringify(INITIAL_DATA.vehicles));
+    currentPlanIdx=INITIAL_DATA.plan;
     isZeroMode=false;
     if(currentUser){ USERS.forEach(function(x){ if(x.email===currentUser.email) currentUser=x; }); }
     resetDlg.close();
@@ -1908,7 +2049,7 @@
     showToast("تمت استعادة البيانات التجريبية — عاد التطبيق إلى نسخته التجريبية الأصلية (12 عاملًا)");
   });
 
-  renderSiteSelects(); renderWorkers(); renderAlerts(); renderPayroll(); renderFacility(); fillFacilityForm(); updateDataStateUI();
+  renderSiteSelects(); renderWorkers(); renderAlerts(); renderPayroll(); renderFacility(); renderBilling(); fillFacilityForm(); updateDataStateUI();
 })();
 </script>
 </body>
